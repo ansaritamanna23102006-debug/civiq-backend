@@ -1,0 +1,44 @@
+{
+  "name": "civiq-backend",
+  "version": "1.0.0",
+  "description": "CIVIQ Backend API — Phases 1–12",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js",
+    "lint": "eslint src tests",
+    "seed:categories": "node -e \"import('./src/config/db.js').then(async ({ connectDB, disconnectDB }) => { const { seedNewsCategories } = await import('./src/services/newsCategoryService.js'); await connectDB(); const cats = await seedNewsCategories(); console.log('Seeded categories:', cats.length); await disconnectDB(); })\"",
+    "seed:indicators": "node -e \"import('./src/config/db.js').then(async ({ connectDB, disconnectDB }) => { const { seedIndicatorCategories, seedDataSources } = await import('./src/services/dataSourceService.js'); await connectDB(); const cats = await seedIndicatorCategories(); const sources = await seedDataSources(); console.log('Seeded indicator categories:', cats.length, 'sources:', sources.length); await disconnectDB(); })\"",
+    "seed:economy": "node -e \"import('./src/config/db.js').then(async ({ connectDB, disconnectDB }) => { const { seedEconomyCategories, seedIndustrySectors } = await import('./src/services/industryService.js'); await connectDB(); const cats = await seedEconomyCategories(); const sectors = await seedIndustrySectors(); console.log('Seeded economy categories:', cats.length, 'sectors:', sectors.length); await disconnectDB(); })\"",
+    "seed:technology": "node -e \"import('./src/config/db.js').then(async ({ connectDB, disconnectDB }) => { const { seedTechnologyCategories } = await import('./src/services/technologyService.js'); await connectDB(); const cats = await seedTechnologyCategories(); console.log('Seeded technology categories:', cats.length); await disconnectDB(); })\"",
+    "seed:education": "node -e \"import('./src/config/db.js').then(async ({ connectDB, disconnectDB }) => { const { seedEducationCategories } = await import('./src/services/educationService.js'); await connectDB(); const cats = await seedEducationCategories(); console.log('Seeded education categories:', cats.length); await disconnectDB(); })\"",
+    "seed:healthcare": "node -e \"import('./src/config/db.js').then(async ({ connectDB, disconnectDB }) => { const { seedHealthcareCategories } = await import('./src/services/healthcareService.js'); await connectDB(); const cats = await seedHealthcareCategories(); console.log('Seeded healthcare categories:', cats.length); await disconnectDB(); })\"",
+    "seed:environment": "node -e \"import('./src/config/db.js').then(async ({ connectDB, disconnectDB }) => { const { seedEnvironmentCategories } = await import('./src/services/environmentService.js'); await connectDB(); const cats = await seedEnvironmentCategories(); console.log('Seeded environment categories:', cats.length); await disconnectDB(); })\"",
+    "seed:politics": "node -e \"import('./src/config/db.js').then(async ({ connectDB, disconnectDB }) => { const { seedPoliticsReference } = await import('./src/services/politicsService.js'); await connectDB(); const res = await seedPoliticsReference(); console.log('Politics seed check:', JSON.stringify(res)); await disconnectDB(); })\"",
+    "seed:manifestos": "node -e \"import('./src/config/db.js').then(async ({ connectDB, disconnectDB }) => { const { seedManifestoReference } = await import('./src/services/manifestoService.js'); await connectDB(); const res = await seedManifestoReference(); console.log('Manifesto seed check:', JSON.stringify(res)); await disconnectDB(); })\"",
+    "seed:rankings": "node -e \"import('./src/config/db.js').then(async ({ connectDB, disconnectDB }) => { const { seedRankingReference } = await import('./src/services/rankingService.js'); await connectDB(); const res = await seedRankingReference(); console.log('Ranking seed check:', JSON.stringify(res)); await disconnectDB(); })\"",
+    "seed:knowledge": "node -e \"import('./src/config/db.js').then(async ({ connectDB, disconnectDB }) => { const { seedKnowledgeReference } = await import('./src/services/knowledgeService.js'); await connectDB(); const res = await seedKnowledgeReference(); console.log('Knowledge seed check:', JSON.stringify(res)); await disconnectDB(); })\""
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.5",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "nodemon": "^3.1.9",
+    "supertest": "^7.0.0"
+  }
+}

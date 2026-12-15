@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keep template)
+.env
+.env.*
+!.env.example
+
+# Logs and runtime outputs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+pids/
+*.pid
+*.seed
+
+# Test coverage and caches
+coverage/
+.nyc_output/
+.eslintcache
+
+# User uploads (preserve folder placeholder if present)
+uploads/*
+!uploads/.gitkeep
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,32 @@
+import env from "./env.js";
+
+export function parseAllowedOrigins(clientUrl = env.clientUrl) {
+  return String(clientUrl)
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+}
+
+export function createCorsOptions(clientUrl = env.clientUrl, nodeEnv = env.nodeEnv) {
+  const allowedOrigins = parseAllowedOrigins(clientUrl);
+
+  return {
+    origin(origin, callback) {
+      if (!origin) {
+        return callback(null, true);
+      }
+      if (nodeEnv !== "production" && allowedOrigins.includes("*")) {
+        return callback(null, true);
+      }
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Origin not allowed by CORS"));
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  };
+}
+
+export default createCorsOptions();
