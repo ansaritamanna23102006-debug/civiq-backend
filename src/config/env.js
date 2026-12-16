@@ -1,5 +1,5 @@
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { URL, fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -102,6 +102,57 @@ export function validateEnv(source = process.env) {
     throw new Error("Environment variable MONGODB_SOCKET_TIMEOUT_MS must be an integer >= 1000");
   }
 
+  const mynetaApiBaseUrl = (
+    source.MYNETA_API_BASE_URL && String(source.MYNETA_API_BASE_URL).trim()
+      ? String(source.MYNETA_API_BASE_URL).trim()
+      : "https://nish.space/my_neta"
+  ).replace(/\/+$/, "");
+
+  const indiaElectionsApiBaseUrl = (
+    source.INDIA_ELECTIONS_API_BASE_URL && String(source.INDIA_ELECTIONS_API_BASE_URL).trim()
+      ? String(source.INDIA_ELECTIONS_API_BASE_URL).trim()
+      : "https://indiaelections.org/api/v1"
+  ).replace(/\/+$/, "");
+
+  for (const [label, urlStr] of [
+    ["MYNETA_API_BASE_URL", mynetaApiBaseUrl],
+    ["INDIA_ELECTIONS_API_BASE_URL", indiaElectionsApiBaseUrl],
+  ]) {
+    let parsed;
+    try {
+      parsed = new URL(urlStr);
+    } catch {
+      throw new Error(`Environment variable ${label} must be a valid http(s) URL`);
+    }
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      throw new Error(`Environment variable ${label} must use http or https`);
+    }
+  }
+
+  const externalApiTimeoutMs =
+    source.EXTERNAL_API_TIMEOUT_MS !== undefined && String(source.EXTERNAL_API_TIMEOUT_MS).trim() !== ""
+      ? Number(source.EXTERNAL_API_TIMEOUT_MS)
+      : 10000;
+  if (!Number.isInteger(externalApiTimeoutMs) || externalApiTimeoutMs < 1000 || externalApiTimeoutMs > 60000) {
+    throw new Error("Environment variable EXTERNAL_API_TIMEOUT_MS must be an integer between 1000 and 60000");
+  }
+
+  const externalCacheTtlSeconds =
+    source.EXTERNAL_CACHE_TTL_SECONDS !== undefined && String(source.EXTERNAL_CACHE_TTL_SECONDS).trim() !== ""
+      ? Number(source.EXTERNAL_CACHE_TTL_SECONDS)
+      : 3600;
+  if (!Number.isInteger(externalCacheTtlSeconds) || externalCacheTtlSeconds < 60 || externalCacheTtlSeconds > 86400) {
+    throw new Error("Environment variable EXTERNAL_CACHE_TTL_SECONDS must be an integer between 60 and 86400");
+  }
+
+  const externalStaleTtlSeconds =
+    source.EXTERNAL_STALE_TTL_SECONDS !== undefined && String(source.EXTERNAL_STALE_TTL_SECONDS).trim() !== ""
+      ? Number(source.EXTERNAL_STALE_TTL_SECONDS)
+      : 86400;
+  if (!Number.isInteger(externalStaleTtlSeconds) || externalStaleTtlSeconds < externalCacheTtlSeconds) {
+    throw new Error("Environment variable EXTERNAL_STALE_TTL_SECONDS must be >= EXTERNAL_CACHE_TTL_SECONDS");
+  }
+
   return {
     port,
     nodeEnv,
@@ -113,6 +164,11 @@ export function validateEnv(source = process.env) {
     jwtAccessSecret,
     jwtAccessExpiresIn,
     bcryptSaltRounds,
+    mynetaApiBaseUrl,
+    indiaElectionsApiBaseUrl,
+    externalApiTimeoutMs,
+    externalCacheTtlSeconds,
+    externalStaleTtlSeconds,
   };
 }
 
@@ -127,6 +183,11 @@ const env =
         jwtAccessSecret: process.env.JWT_ACCESS_SECRET || "test_only_jwt_access_secret_123456",
         jwtAccessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN || "15m",
         bcryptSaltRounds: Number(process.env.BCRYPT_SALT_ROUNDS) || 4,
+        mynetaApiBaseUrl: (process.env.MYNETA_API_BASE_URL || "https://nish.space/my_neta").replace(/\/+$/, ""),
+        indiaElectionsApiBaseUrl: (process.env.INDIA_ELECTIONS_API_BASE_URL || "https://indiaelections.org/api/v1").replace(/\/+$/, ""),
+        externalApiTimeoutMs: Number(process.env.EXTERNAL_API_TIMEOUT_MS) || 10000,
+        externalCacheTtlSeconds: Number(process.env.EXTERNAL_CACHE_TTL_SECONDS) || 3600,
+        externalStaleTtlSeconds: Number(process.env.EXTERNAL_STALE_TTL_SECONDS) || 86400,
       }
     : validateEnv(process.env);
 

@@ -22,6 +22,16 @@ services:
         value: 10
       - key: MONGODB_SOCKET_TIMEOUT_MS
         value: 45000
+      - key: MYNETA_API_BASE_URL
+        value: https://nish.space/my_neta
+      - key: INDIA_ELECTIONS_API_BASE_URL
+        value: https://indiaelections.org/api/v1
+      - key: EXTERNAL_API_TIMEOUT_MS
+        value: 10000
+      - key: EXTERNAL_CACHE_TTL_SECONDS
+        value: 3600
+      - key: EXTERNAL_STALE_TTL_SECONDS
+        value: 86400
       - key: MONGODB_URI
         sync: false
       - key: CLIENT_URL
