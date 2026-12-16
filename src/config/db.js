@@ -50,7 +50,7 @@ export async function connectDB(uri = env.mongoUri) {
   try {
     const conn = await mongoose.connect(uri, {
       maxPoolSize: env.mongoMaxPoolSize || 10,
-      minPoolSize: env.nodeEnv === "production" ? 2 : 0,
+      minPoolSize: env.nodeEnv === "test" ? 0 : 2,
       serverSelectionTimeoutMS: 5000,
       socketTimeoutMS: env.mongoSocketTimeoutMs || 45000,
     });

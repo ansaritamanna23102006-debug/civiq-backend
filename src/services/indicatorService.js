@@ -20,12 +20,10 @@ async function getActiveCategoryIds() {
 
 export async function listPublicIndicators(query = {}) {
   const { page, limit, skip } = buildPagination(query, 10);
-  const activeCategoryIds = await getActiveCategoryIds();
 
   const filter = {
     isActive: true,
     verificationStatus: "VERIFIED",
-    category: { $in: activeCategoryIds },
   };
 
   if (query.category) {
@@ -43,6 +41,8 @@ export async function listPublicIndicators(query = {}) {
       };
     }
     filter.category = matchedCategory._id;
+  } else {
+    filter.category = { $in: await getActiveCategoryIds() };
   }
 
   if (query.geographyLevel) filter.geographyLevel = query.geographyLevel;
@@ -72,16 +72,17 @@ export async function listPublicIndicators(query = {}) {
       ? { score: { $meta: "textScore" }, reportingYear: -1 }
       : { [sortField]: sortDirection };
 
-  const [indicators, total] = await Promise.all([
-    Indicator.find(filter)
-      .select(PUBLIC_PROJECTION)
-      .populate({ path: "category", select: "name slug icon" })
-      .sort(sort)
-      .skip(skip)
-      .limit(limit)
-      .lean(),
-    Indicator.countDocuments(filter),
-  ]);
+  const indicators = await Indicator.find(filter)
+    .select(PUBLIC_PROJECTION)
+    .populate({ path: "category", select: "name slug icon" })
+    .sort(sort)
+    .skip(skip)
+    .limit(limit)
+    .lean();
+  const total =
+    skip === 0 && indicators.length < limit
+      ? indicators.length
+      : await Indicator.countDocuments(filter);
 
   return {
     indicators,

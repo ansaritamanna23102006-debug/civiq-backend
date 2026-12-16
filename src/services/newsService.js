@@ -22,11 +22,9 @@ async function getActiveCategoryIds() {
 
 export async function listPublishedNews(query = {}) {
   const { page, limit, skip } = buildPagination(query, 10);
-  const activeCategoryIds = await getActiveCategoryIds();
 
   const filter = {
     status: NEWS_STATUSES.PUBLISHED,
-    category: { $in: activeCategoryIds },
   };
 
   if (query.category) {
@@ -43,6 +41,8 @@ export async function listPublishedNews(query = {}) {
       };
     }
     filter.category = matchedCategory._id;
+  } else {
+    filter.category = { $in: await getActiveCategoryIds() };
   }
 
   if (query.tag) {
@@ -86,7 +86,9 @@ export async function listPublishedNews(query = {}) {
     .limit(limit)
     .lean();
 
-  const [articles, total] = await Promise.all([queryBuilder, News.countDocuments(filter)]);
+  const articles = await queryBuilder;
+  const total =
+    skip === 0 && articles.length < limit ? articles.length : await News.countDocuments(filter);
 
   return {
     articles,

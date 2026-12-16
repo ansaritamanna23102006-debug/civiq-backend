@@ -120,6 +120,7 @@ async function loadLokSabhaMpsDataset({ fetchImpl = null } = {}) {
     });
     return {
       records,
+      bySlug: new Map(records.map((r) => [r.slug, r])),
       sourceUrl: raw.sourceUrl,
       retrievedAt,
       upstreamDeclaredCount: raw.declaredCount,
@@ -143,6 +144,7 @@ async function loadMaharashtraMlasDataset({ fetchImpl = null } = {}) {
     return {
       state: raw.state,
       records,
+      bySlug: new Map(records.map((r) => [r.slug, r])),
       sourceUrl: raw.sourceUrl,
       retrievedAt,
       upstreamDeclaredCount: raw.declaredCount,
@@ -182,7 +184,7 @@ export async function listLokSabhaMps(query = {}, options = {}) {
 export async function getLokSabhaMpBySlug(slug, options = {}) {
   const cleanSlug = String(slug || "").trim().toLowerCase();
   const dataset = await loadLokSabhaMpsDataset(options);
-  const match = dataset.records.find((r) => r.slug === cleanSlug || r.id === cleanSlug);
+  const match = dataset.bySlug.get(cleanSlug);
 
   if (!match) {
     throw new ApiError(404, "Lok Sabha MP affidavit profile not found");
@@ -236,7 +238,7 @@ export async function listMaharashtraMlas(query = {}, options = {}) {
 export async function getMaharashtraMlaBySlug(slug, options = {}) {
   const cleanSlug = String(slug || "").trim().toLowerCase();
   const dataset = await loadMaharashtraMlasDataset(options);
-  const match = dataset.records.find((r) => r.slug === cleanSlug || r.id === cleanSlug);
+  const match = dataset.bySlug.get(cleanSlug);
 
   if (!match) {
     throw new ApiError(404, "Maharashtra MLA affidavit profile not found");
