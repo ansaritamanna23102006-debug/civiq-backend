@@ -26,8 +26,10 @@ import {
 } from "../validators/politicsValidator.js";
 import {
   getLokSabhaMpDetail,
+  getMlaDetail,
   getMaharashtraMlaDetail,
   listLokSabhaMps,
+  listMlas,
   listMaharashtraMlas,
   listMpladsMps,
   listMpladsWorks,
@@ -35,6 +37,7 @@ import {
 import {
   validateExternalSlugParam,
   validateLokSabhaMpsQuery,
+  validateMlasQuery,
   validateMaharashtraMlasQuery,
   validateMpladsMpsQuery,
   validateMpladsWorksQuery,
@@ -86,6 +89,8 @@ router.get("/policies/:slug", validateSlugParam, getPolicyDetail);
 // External MyNeta & India Elections read-only routes
 router.get("/lok-sabha/mps", validateLokSabhaMpsQuery, listLokSabhaMps);
 router.get("/lok-sabha/mps/:slug", validateExternalSlugParam, getLokSabhaMpDetail);
+router.get("/mlas", validateMlasQuery, listMlas);
+router.get("/mlas/:slug", validateExternalSlugParam, getMlaDetail);
 router.get("/maharashtra/mlas", validateMaharashtraMlasQuery, listMaharashtraMlas);
 router.get("/maharashtra/mlas/:slug", validateExternalSlugParam, getMaharashtraMlaDetail);
 router.get("/mplads/mps", validateMpladsMpsQuery, listMpladsMps);

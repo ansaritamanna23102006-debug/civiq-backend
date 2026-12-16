@@ -21,21 +21,21 @@ export async function fetchLokSabhaMpsRaw({ fetchImpl = null, timeoutMs } = {}) 
   };
 }
 
-export async function fetchMaharashtraMlasRaw({ fetchImpl = null, timeoutMs } = {}) {
-  const sourceUrl = `${env.mynetaApiBaseUrl}/mlas/maharashtra`;
+export async function fetchMlasRaw({ fetchImpl = null, timeoutMs } = {}) {
+  const sourceUrl = `${env.mynetaApiBaseUrl}/mlas`;
   const { data } = await fetchExternalJson(sourceUrl, {
-    providerName: "MyNeta Maharashtra MLAs API",
+    providerName: "MyNeta MLAs API",
     timeoutMs,
     fetchImpl,
   });
 
   if (!data || typeof data !== "object" || !Array.isArray(data.mlas)) {
-    throw new ApiError(502, "MyNeta Maharashtra MLAs API returned an unexpected payload structure");
+    throw new ApiError(502, "MyNeta MLAs API returned an unexpected payload structure");
   }
 
   return {
     sourceUrl,
-    state: typeof data.state === "string" && data.state.trim() ? data.state.trim() : "Maharashtra",
+    state: typeof data.state === "string" && data.state.trim() ? data.state.trim() : null,
     declaredCount: Number.isFinite(Number(data.count)) ? Number(data.count) : data.mlas.length,
     rawRecords: data.mlas,
   };

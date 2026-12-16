@@ -49,7 +49,7 @@ export function validateExternalSlugParam(req, _res, next) {
   return next();
 }
 
-export function validateLokSabhaMpsQuery(req, _res, next) {
+function validateMyNetaDirectoryQuery(req, _res, next) {
   const q = req.query || {};
   const errors = [];
   checkAllowedKeys(q, new Set(["state", "party", "search", "page", "limit"]), errors);
@@ -64,19 +64,9 @@ export function validateLokSabhaMpsQuery(req, _res, next) {
   return next();
 }
 
-export function validateMaharashtraMlasQuery(req, _res, next) {
-  const q = req.query || {};
-  const errors = [];
-  checkAllowedKeys(q, new Set(["party", "search", "page", "limit"]), errors);
-
-  if (q.party !== undefined) validateSafeString(q.party, "party", errors);
-  if (q.search !== undefined) validateSafeString(q.search, "search", errors);
-  if (q.page !== undefined) validateIntParam(q.page, "page", errors, { min: 1, max: 1000 });
-  if (q.limit !== undefined) validateIntParam(q.limit, "limit", errors, { min: 1, max: 100 });
-
-  if (errors.length > 0) return next(new ApiError(400, errors[0], { details: errors }));
-  return next();
-}
+export const validateLokSabhaMpsQuery = validateMyNetaDirectoryQuery;
+export const validateMlasQuery = validateMyNetaDirectoryQuery;
+export const validateMaharashtraMlasQuery = validateMyNetaDirectoryQuery;
 
 export function validateMpladsMpsQuery(req, _res, next) {
   const q = req.query || {};

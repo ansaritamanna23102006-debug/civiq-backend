@@ -35,6 +35,19 @@ function finiteNumberOrNull(value) {
   return Number.isFinite(num) ? num : null;
 }
 
+const OFFICIAL_STATE_ALIASES = Object.freeze({
+  chattisgarh: "Chhattisgarh",
+  chhattisgarh: "Chhattisgarh",
+  "jammu and kashmir": "Jammu and Kashmir",
+  "jammu & kashmir": "Jammu and Kashmir",
+});
+
+export function normalizeStateName(value) {
+  const cleaned = cleanStringOrNull(value);
+  if (!cleaned) return null;
+  return OFFICIAL_STATE_ALIASES[cleaned.toLowerCase()] || cleaned;
+}
+
 function makeUniqueSlug(baseSlug, seenSlugs) {
   const safeBase = baseSlug || "record";
   const count = (seenSlugs.get(safeBase) || 0) + 1;
@@ -58,7 +71,8 @@ export function normalizeMyNetaRecord(
   const name = cleanStringOrNull(raw.name);
   if (!name) return null;
 
-  const stateOrUt = cleanStringOrNull(raw.state_or_ut) || cleanStringOrNull(stateFallback);
+  const rawState = cleanStringOrNull(raw.state_or_ut) || cleanStringOrNull(raw.state) || cleanStringOrNull(stateFallback);
+  const stateOrUt = normalizeStateName(rawState);
   const constituency = cleanStringOrNull(raw.constituency);
   const party = cleanStringOrNull(raw.party);
   const education = cleanStringOrNull(raw.education);
@@ -66,7 +80,7 @@ export function normalizeMyNetaRecord(
   const declaredAssetsInr = finiteNumberOrNull(raw.assets);
 
   const prefix = personType === "MP" ? `mp-${electionYear || "2024"}` : "mla";
-  const baseSlug = [prefix, stateOrUt, constituency, name].map(toSlugPart).filter(Boolean).join("-");
+  const baseSlug = [prefix, rawState, constituency, name].map(toSlugPart).filter(Boolean).join("-");
   const slug = makeUniqueSlug(baseSlug, seenSlugs);
 
   return {
@@ -88,6 +102,7 @@ export function normalizeMyNetaRecord(
     retrievedAt,
     originalFields: {
       ...(raw.state_or_ut !== undefined ? { state_or_ut: raw.state_or_ut } : {}),
+      ...(raw.state !== undefined ? { state: raw.state } : {}),
       name: raw.name ?? null,
       constituency: raw.constituency ?? null,
       party: raw.party ?? null,
@@ -110,7 +125,7 @@ export function normalizeMyNetaCollection(
     if (!item || typeof item !== "object") continue;
     const dedupKey = [
       personType,
-      cleanStringOrNull(item.state_or_ut) || cleanStringOrNull(stateFallback) || "",
+      cleanStringOrNull(item.state_or_ut) || cleanStringOrNull(item.state) || cleanStringOrNull(stateFallback) || "",
       cleanStringOrNull(item.constituency) || "",
       cleanStringOrNull(item.name) || "",
       cleanStringOrNull(item.party) || "",

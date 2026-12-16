@@ -27,7 +27,7 @@ afterEach(() => {
   resetMyNetaCache();
 });
 
-describe("CIVIQ External Integration — MyNeta MPs & Maharashtra MLAs", () => {
+describe("CIVIQ External Integration — MyNeta MPs & All-India MLAs", () => {
   it("normalizes 2024 Lok Sabha MPs, preserves null assets, deduplicates, and supports search/filters/pagination + profile lookup", async () => {
     let calls = 0;
     globalThis.fetch = async (url) => {
@@ -110,14 +110,14 @@ describe("CIVIQ External Integration — MyNeta MPs & Maharashtra MLAs", () => {
     assert.equal(missingProfile.status, 404);
   });
 
-  it("normalizes Maharashtra MLAs using top-level state, handles missing fields, and resolves single MLA profile", async () => {
+  it("normalizes all-India MLAs from /mlas, supports state filtering, handles missing fields, and resolves single MLA profile", async () => {
     globalThis.fetch = async (url) => {
-      assert.ok(String(url).endsWith("/mlas/maharashtra"));
+      assert.ok(String(url).endsWith("/mlas"));
       return mockJsonResponse({
-        state: "Maharashtra",
-        count: 2,
+        count: 3,
         mlas: [
           {
+            state: "Maharashtra",
             name: "Govardhan Sharma",
             constituency: "AAKOLA WEST",
             party: "BJP",
@@ -126,6 +126,16 @@ describe("CIVIQ External Integration — MyNeta MPs & Maharashtra MLAs", () => {
             assets: 20277339,
           },
           {
+            state: "Andhra Pradesh",
+            name: "Satyanarayana Pithani",
+            constituency: "ACHANTA",
+            party: "TDP",
+            criminal_cases: 0,
+            education: "Graduate",
+            assets: 48092495,
+          },
+          {
+            state: "Kerala",
             name: "Missing Asset MLA",
             constituency: "TEST SEAT",
             party: null,
@@ -137,9 +147,18 @@ describe("CIVIQ External Integration — MyNeta MPs & Maharashtra MLAs", () => {
       });
     };
 
-    const listRes = await request(app).get("/api/v1/politics/maharashtra/mlas?search=Govardhan");
+    const allRes = await request(app).get("/api/v1/politics/mlas");
+    assert.equal(allRes.status, 200);
+    assert.equal(allRes.body.data.items.length, 3);
+    assert.deepEqual(allRes.body.data.filters.states, ["Andhra Pradesh", "Kerala", "Maharashtra"]);
+
+    const stateRes = await request(app).get("/api/v1/politics/mlas?state=Andhra%20Pradesh");
+    assert.equal(stateRes.status, 200);
+    assert.equal(stateRes.body.data.items.length, 1);
+    assert.equal(stateRes.body.data.items[0].stateOrUt, "Andhra Pradesh");
+
+    const listRes = await request(app).get("/api/v1/politics/mlas?search=Govardhan");
     assert.equal(listRes.status, 200);
-    assert.equal(listRes.body.data.state, "Maharashtra");
     assert.equal(listRes.body.data.items.length, 1);
     const mla = listRes.body.data.items[0];
     assert.equal(mla.stateOrUt, "Maharashtra");
@@ -147,15 +166,21 @@ describe("CIVIQ External Integration — MyNeta MPs & Maharashtra MLAs", () => {
     assert.equal(mla.declaredAssetsInr, 20277339);
     assert.equal(mla.declaredCriminalCases, 1);
 
-    const profileRes = await request(app).get(`/api/v1/politics/maharashtra/mlas/${mla.slug}`);
+    const profileRes = await request(app).get(`/api/v1/politics/mlas/${mla.slug}`);
     assert.equal(profileRes.status, 200);
     assert.equal(profileRes.body.data.mla.name, "Govardhan Sharma");
 
-    const missingRes = await request(app).get("/api/v1/politics/maharashtra/mlas?party=NONEXISTENT");
+    // Legacy Maharashtra alias continues scoping to Maharashtra
+    const legacyRes = await request(app).get("/api/v1/politics/maharashtra/mlas");
+    assert.equal(legacyRes.status, 200);
+    assert.equal(legacyRes.body.data.items.length, 1);
+    assert.equal(legacyRes.body.data.items[0].stateOrUt, "Maharashtra");
+
+    const missingRes = await request(app).get("/api/v1/politics/mlas?party=NONEXISTENT");
     assert.equal(missingRes.status, 200);
     assert.equal(missingRes.body.data.items.length, 0);
 
-    const missingFieldsRes = await request(app).get("/api/v1/politics/maharashtra/mlas?search=Missing");
+    const missingFieldsRes = await request(app).get("/api/v1/politics/mlas?search=Missing");
     assert.equal(missingFieldsRes.body.data.items[0].declaredAssetsInr, null);
     assert.equal(missingFieldsRes.body.data.items[0].declaredCriminalCases, null);
     assert.equal(missingFieldsRes.body.data.items[0].education, null);
@@ -196,7 +221,7 @@ describe("CIVIQ External Integration — MyNeta MPs & Maharashtra MLAs", () => {
 
   it("handles upstream 429 rate limit with HTTP 429", async () => {
     globalThis.fetch = async () => mockJsonResponse({ error: "rate limited" }, 429, { "retry-after": "30" });
-    const res = await request(app).get("/api/v1/politics/maharashtra/mlas");
+    const res = await request(app).get("/api/v1/politics/mlas");
     assert.equal(res.status, 429);
     assert.equal(res.body.success, false);
   });
@@ -246,10 +271,73 @@ describe("CIVIQ External Integration — MyNeta MPs & Maharashtra MLAs", () => {
     const urlInjection = await request(app).get("/api/v1/politics/lok-sabha/mps?state=https://evil.test/api");
     assert.equal(urlInjection.status, 400);
 
-    const badLimit = await request(app).get("/api/v1/politics/maharashtra/mlas?limit=999");
+    const badLimit = await request(app).get("/api/v1/politics/mlas?limit=999");
     assert.equal(badLimit.status, 400);
 
     const badSlug = await request(app).get("/api/v1/politics/lok-sabha/mps/INVALID_SLUG!");
     assert.equal(badSlug.status, 400);
+  });
+
+  it("normalizes Chattisgarh and Jammu And Kashmir display labels while preserving original metadata, slug, and dual-spelling filters", async () => {
+    globalThis.fetch = async () =>
+      mockJsonResponse({
+        count: 2,
+        mlas: [
+          {
+            state: "Chattisgarh",
+            name: "Dhanendra Sahu",
+            constituency: "ABHANPUR",
+            party: "INC",
+            criminal_cases: 0,
+            education: "Graduate",
+            assets: 12000000,
+          },
+          {
+            state: "Jammu And Kashmir",
+            name: "Rajeev Sharma",
+            constituency: "AKHNOOR",
+            party: "BJP",
+            criminal_cases: 0,
+            education: "Post Graduate",
+            assets: 8500000,
+          },
+        ],
+      });
+
+    const allRes = await request(app).get("/api/v1/politics/mlas");
+    assert.equal(allRes.status, 200);
+    assert.deepEqual(allRes.body.data.filters.states, ["Chhattisgarh", "Jammu and Kashmir"]);
+
+    const [cgMla, jkMla] = allRes.body.data.items;
+    assert.equal(cgMla.stateOrUt, "Chhattisgarh");
+    assert.equal(cgMla.originalFields.state, "Chattisgarh");
+    assert.equal(cgMla.slug, "mla-chattisgarh-abhanpur-dhanendra-sahu");
+
+    assert.equal(jkMla.stateOrUt, "Jammu and Kashmir");
+    assert.equal(jkMla.originalFields.state, "Jammu And Kashmir");
+    assert.equal(jkMla.slug, "mla-jammu-and-kashmir-akhnoor-rajeev-sharma");
+
+    const cgOfficialFilter = await request(app).get("/api/v1/politics/mlas?state=Chhattisgarh");
+    const cgRawFilter = await request(app).get("/api/v1/politics/mlas?state=Chattisgarh");
+    assert.equal(cgOfficialFilter.status, 200);
+    assert.equal(cgRawFilter.status, 200);
+    assert.equal(cgOfficialFilter.body.data.pagination.total, 1);
+    assert.equal(cgRawFilter.body.data.pagination.total, 1);
+    assert.equal(cgOfficialFilter.body.data.items[0].slug, cgRawFilter.body.data.items[0].slug);
+
+    const cgOfficialSearch = await request(app).get("/api/v1/politics/mlas?search=Chhattisgarh");
+    const cgRawSearch = await request(app).get("/api/v1/politics/mlas?search=Chattisgarh");
+    assert.equal(cgOfficialSearch.body.data.pagination.total, 1);
+    assert.equal(cgRawSearch.body.data.pagination.total, 1);
+
+    const jkOfficialFilter = await request(app).get("/api/v1/politics/mlas?state=Jammu%20and%20Kashmir");
+    const jkRawFilter = await request(app).get("/api/v1/politics/mlas?state=Jammu%20And%20Kashmir");
+    assert.equal(jkOfficialFilter.body.data.pagination.total, 1);
+    assert.equal(jkRawFilter.body.data.pagination.total, 1);
+
+    const profileRes = await request(app).get(`/api/v1/politics/mlas/${cgMla.slug}`);
+    assert.equal(profileRes.status, 200);
+    assert.equal(profileRes.body.data.mla.stateOrUt, "Chhattisgarh");
+    assert.equal(profileRes.body.data.mla.originalFields.state, "Chattisgarh");
   });
 });

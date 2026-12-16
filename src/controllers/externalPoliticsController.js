@@ -4,8 +4,10 @@ import {
 } from "../integrations/indiaElections/indiaElections.service.js";
 import {
   getLokSabhaMpBySlug as getLokSabhaMpBySlugService,
+  getMlaBySlug as getMlaBySlugService,
   getMaharashtraMlaBySlug as getMaharashtraMlaBySlugService,
   listLokSabhaMps as listLokSabhaMpsService,
+  listMlas as listMlasService,
   listMaharashtraMlas as listMaharashtraMlasService,
 } from "../integrations/myneta/myneta.service.js";
 import { sendSuccess } from "../utils/apiResponse.js";
@@ -27,6 +29,19 @@ export const getLokSabhaMpDetail = wrap(async (req, res) =>
     res,
     await getLokSabhaMpBySlugService(req.params.slug),
     "Lok Sabha MP affidavit profile fetched successfully",
+    200
+  )
+);
+
+export const listMlas = wrap(async (req, res) =>
+  sendSuccess(res, await listMlasService(req.query), "State MLAs fetched successfully", 200)
+);
+
+export const getMlaDetail = wrap(async (req, res) =>
+  sendSuccess(
+    res,
+    await getMlaBySlugService(req.params.slug),
+    "MLA affidavit profile fetched successfully",
     200
   )
 );

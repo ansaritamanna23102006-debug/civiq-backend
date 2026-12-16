@@ -1,8 +1,8 @@
 import env from "../../config/env.js";
 import { ApiError } from "../../utils/apiResponse.js";
 import logger from "../../utils/logger.js";
-import { fetchLokSabhaMpsRaw, fetchMaharashtraMlasRaw } from "./myneta.client.js";
-import { MYNETA_ATTRIBUTION, normalizeMyNetaCollection } from "./myneta.mapper.js";
+import { fetchLokSabhaMpsRaw, fetchMlasRaw } from "./myneta.client.js";
+import { MYNETA_ATTRIBUTION, normalizeMyNetaCollection, normalizeStateName } from "./myneta.mapper.js";
 
 const cacheStore = new Map();
 const inFlightRequests = new Map();
@@ -69,7 +69,7 @@ async function getDatasetWithCache(cacheKey, loader) {
 }
 
 function applyDirectoryFilters(records, { state, party, search }) {
-  const normState = state ? String(state).trim().toLowerCase() : "";
+  const normState = state ? (normalizeStateName(state) || String(state).trim()).toLowerCase() : "";
   const normParty = party ? String(party).trim().toLowerCase() : "";
   const normSearch = search ? String(search).trim().toLowerCase() : "";
 
@@ -77,7 +77,15 @@ function applyDirectoryFilters(records, { state, party, search }) {
     if (normState && (item.stateOrUt || "").toLowerCase() !== normState) return false;
     if (normParty && (item.party || "").toLowerCase() !== normParty) return false;
     if (normSearch) {
-      const haystack = [item.name, item.constituency, item.party, item.stateOrUt, item.education]
+      const haystack = [
+        item.name,
+        item.constituency,
+        item.party,
+        item.stateOrUt,
+        item.originalFields?.state,
+        item.originalFields?.state_or_ut,
+        item.education,
+      ]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
@@ -130,9 +138,9 @@ async function loadLokSabhaMpsDataset({ fetchImpl = null } = {}) {
   });
 }
 
-async function loadMaharashtraMlasDataset({ fetchImpl = null } = {}) {
-  return getDatasetWithCache("myneta:mlas:maharashtra", async () => {
-    const raw = await fetchMaharashtraMlasRaw({ fetchImpl });
+async function loadMlasDataset({ fetchImpl = null } = {}) {
+  return getDatasetWithCache("myneta:mlas", async () => {
+    const raw = await fetchMlasRaw({ fetchImpl });
     const retrievedAt = new Date().toISOString();
     const records = normalizeMyNetaCollection(raw.rawRecords, {
       personType: "MLA",
@@ -148,6 +156,7 @@ async function loadMaharashtraMlasDataset({ fetchImpl = null } = {}) {
       sourceUrl: raw.sourceUrl,
       retrievedAt,
       upstreamDeclaredCount: raw.declaredCount,
+      availableStates: uniqueSorted(records.map((r) => r.stateOrUt)),
       availableParties: uniqueSorted(records.map((r) => r.party)),
     };
   });
@@ -204,19 +213,21 @@ export async function getLokSabhaMpBySlug(slug, options = {}) {
   };
 }
 
-export async function listMaharashtraMlas(query = {}, options = {}) {
-  const dataset = await loadMaharashtraMlasDataset(options);
+export async function listMlas(query = {}, options = {}) {
+  const dataset = await loadMlasDataset(options);
   const filtered = applyDirectoryFilters(dataset.records, {
+    state: query.state,
     party: query.party,
     search: query.search,
   });
   const paged = paginateItems(filtered, query.page, query.limit);
 
   return {
-    state: dataset.state,
+    ...(dataset.state ? { state: dataset.state } : {}),
     items: paged.items,
     pagination: paged.pagination,
     filters: {
+      states: dataset.availableStates,
       parties: dataset.availableParties,
     },
     attribution: {
@@ -224,7 +235,7 @@ export async function listMaharashtraMlas(query = {}, options = {}) {
       sourceUrl: dataset.sourceUrl,
     },
     meta: {
-      state: dataset.state,
+      ...(dataset.state ? { state: dataset.state } : {}),
       house: "State Legislative Assembly",
       totalSourceCount: dataset.records.length,
       retrievedAt: dataset.retrievedAt,
@@ -235,13 +246,13 @@ export async function listMaharashtraMlas(query = {}, options = {}) {
   };
 }
 
-export async function getMaharashtraMlaBySlug(slug, options = {}) {
+export async function getMlaBySlug(slug, options = {}) {
   const cleanSlug = String(slug || "").trim().toLowerCase();
-  const dataset = await loadMaharashtraMlasDataset(options);
+  const dataset = await loadMlasDataset(options);
   const match = dataset.bySlug.get(cleanSlug);
 
   if (!match) {
-    throw new ApiError(404, "Maharashtra MLA affidavit profile not found");
+    throw new ApiError(404, "MLA affidavit profile not found");
   }
 
   return {
@@ -251,10 +262,18 @@ export async function getMaharashtraMlaBySlug(slug, options = {}) {
       sourceUrl: dataset.sourceUrl,
     },
     meta: {
-      state: dataset.state,
+      state: match.stateOrUt || dataset.state || null,
       retrievedAt: dataset.retrievedAt,
       isStale: dataset.isStale,
       staleReason: dataset.staleReason,
     },
   };
+}
+
+export function listMaharashtraMlas(query = {}, options = {}) {
+  return listMlas({ ...query, state: query.state || "Maharashtra" }, options);
+}
+
+export function getMaharashtraMlaBySlug(slug, options = {}) {
+  return getMlaBySlug(slug, options);
 }
