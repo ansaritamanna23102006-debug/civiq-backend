@@ -25,7 +25,7 @@ export function createCorsOptions(clientUrl = env.clientUrl, nodeEnv = env.nodeE
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Civic-Session"],
   };
 }
 

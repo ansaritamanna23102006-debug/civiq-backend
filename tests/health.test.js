@@ -65,6 +65,14 @@ describe("CIVIQ Backend Phase 1 — Health & Infrastructure", () => {
     assert.equal(res.body.data.database, "disconnected");
   });
 
+  it("returns 200 service status on root path GET /", async () => {
+    const res = await request(app).get("/");
+
+    assert.equal(res.status, 200);
+    assert.equal(res.body.success, true);
+    assert.equal(res.body.data.service, "civiq-backend");
+  });
+
   it("returns 404 with consistent JSON error format for unknown routes", async () => {
     const res = await request(app).get("/api/v1/unknown-endpoint");
 

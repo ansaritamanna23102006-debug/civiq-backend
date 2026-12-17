@@ -153,6 +153,39 @@ export function validateEnv(source = process.env) {
     throw new Error("Environment variable EXTERNAL_STALE_TTL_SECONDS must be >= EXTERNAL_CACHE_TTL_SECONDS");
   }
 
+  const grokApiKey = String(source.GROK_API_KEY || source.GEMINI_API_KEY || "").trim();
+  const geminiApiKey = String(source.GEMINI_API_KEY || "").trim();
+  const grokModel = String(source.GROK_MODEL || "").trim();
+  const geminiModel = String(source.GEMINI_MODEL || "gemini-3-flash-preview").trim();
+  const aiProvider = String(source.AI_PROVIDER || "auto").trim().toLowerCase();
+  if (!["auto", "xai", "gemini"].includes(aiProvider)) {
+    throw new Error("Environment variable AI_PROVIDER must be one of: auto, xai, gemini");
+  }
+
+  const aiTimeoutMs =
+    source.AI_TIMEOUT_MS !== undefined && String(source.AI_TIMEOUT_MS).trim() !== ""
+      ? Number(source.AI_TIMEOUT_MS)
+      : 25000;
+  if (!Number.isInteger(aiTimeoutMs) || aiTimeoutMs < 1000 || aiTimeoutMs > 60000) {
+    throw new Error("Environment variable AI_TIMEOUT_MS must be an integer between 1000 and 60000");
+  }
+
+  const aiMaxOutputTokens =
+    source.AI_MAX_OUTPUT_TOKENS !== undefined && String(source.AI_MAX_OUTPUT_TOKENS).trim() !== ""
+      ? Number(source.AI_MAX_OUTPUT_TOKENS)
+      : 900;
+  if (!Number.isInteger(aiMaxOutputTokens) || aiMaxOutputTokens < 128 || aiMaxOutputTokens > 4096) {
+    throw new Error("Environment variable AI_MAX_OUTPUT_TOKENS must be an integer between 128 and 4096");
+  }
+
+  const aiRetryAttempts =
+    source.AI_RETRY_ATTEMPTS !== undefined && String(source.AI_RETRY_ATTEMPTS).trim() !== ""
+      ? Number(source.AI_RETRY_ATTEMPTS)
+      : 1;
+  if (!Number.isInteger(aiRetryAttempts) || aiRetryAttempts < 0 || aiRetryAttempts > 3) {
+    throw new Error("Environment variable AI_RETRY_ATTEMPTS must be an integer between 0 and 3");
+  }
+
   return {
     port,
     nodeEnv,
@@ -169,6 +202,14 @@ export function validateEnv(source = process.env) {
     externalApiTimeoutMs,
     externalCacheTtlSeconds,
     externalStaleTtlSeconds,
+    grokApiKey,
+    geminiApiKey,
+    grokModel,
+    geminiModel,
+    aiProvider,
+    aiTimeoutMs,
+    aiMaxOutputTokens,
+    aiRetryAttempts,
   };
 }
 
@@ -188,6 +229,14 @@ const env =
         externalApiTimeoutMs: Number(process.env.EXTERNAL_API_TIMEOUT_MS) || 10000,
         externalCacheTtlSeconds: Number(process.env.EXTERNAL_CACHE_TTL_SECONDS) || 3600,
         externalStaleTtlSeconds: Number(process.env.EXTERNAL_STALE_TTL_SECONDS) || 86400,
+        grokApiKey: String(process.env.GROK_API_KEY || process.env.GEMINI_API_KEY || "").trim(),
+        geminiApiKey: String(process.env.GEMINI_API_KEY || "").trim(),
+        grokModel: String(process.env.GROK_MODEL || "").trim(),
+        geminiModel: String(process.env.GEMINI_MODEL || "gemini-3-flash-preview").trim(),
+        aiProvider: String(process.env.AI_PROVIDER || "auto").trim().toLowerCase(),
+        aiTimeoutMs: Number(process.env.AI_TIMEOUT_MS) || 25000,
+        aiMaxOutputTokens: Number(process.env.AI_MAX_OUTPUT_TOKENS) || 900,
+        aiRetryAttempts: Number(process.env.AI_RETRY_ATTEMPTS) || 1,
       }
     : validateEnv(process.env);
 

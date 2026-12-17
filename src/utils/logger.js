@@ -8,10 +8,16 @@ const SENSITIVE_KEYS = new Set([
   "secret",
   "jwtaccesssecret",
   "mongodburi",
+  "apikey",
+  "grokapikey",
+  "geminiapikey",
+  "x-goog-api-key",
 ]);
 
 function redactString(val) {
-  return String(val).replace(/(mongodb(?:\+srv)?:\/\/)([^@]+)@/gi, "$1***@");
+  return String(val)
+    .replace(/(mongodb(?:\+srv)?:\/\/)([^@]+)@/gi, "$1***@")
+    .replace(/\b(xai-|AIza|AQ\.)[A-Za-z0-9._-]{12,}/g, "$1***REDACTED***");
 }
 
 function sanitizeMeta(value, seen = new WeakSet()) {

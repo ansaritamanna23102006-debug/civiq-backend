@@ -52,6 +52,7 @@ import {
   knowledgeRouter,
 } from "./routes/knowledgeRoutes.js";
 import mapRoutes from "./routes/mapRoutes.js";
+import civicSenseRoutes from "./modules/civicSense/civicSense.routes.js";
 import {
   constitutionAdminRouter,
   historyAdminRouter,
@@ -61,7 +62,7 @@ import {
 } from "./routes/knowledgeAdminRoutes.js";
 import notFoundMiddleware from "./middlewares/notFoundMiddleware.js";
 import errorMiddleware from "./middlewares/errorMiddleware.js";
-import { sendError } from "./utils/apiResponse.js";
+import { sendError, sendSuccess } from "./utils/apiResponse.js";
 import logger from "./utils/logger.js";
 
 const app = express();
@@ -136,6 +137,17 @@ app.use(`${env.apiPrefix}/map/compare`, expensiveReadRateLimiter);
 app.use(`${env.apiPrefix}/knowledge/search`, expensiveReadRateLimiter);
 app.use(`${env.apiPrefix}/constitution/search`, expensiveReadRateLimiter);
 app.use(`${env.apiPrefix}/history/search`, expensiveReadRateLimiter);
+app.get("/", (_req, res) =>
+  sendSuccess(
+    res,
+    {
+      service: "civiq-backend",
+      apiPrefix: env.apiPrefix,
+      health: `${env.apiPrefix}/health/ready`,
+    },
+    "CIVIQ Backend API is running"
+  )
+);
 app.use(`${env.apiPrefix}/health`, healthRoutes);
 app.use(`${env.apiPrefix}/auth`, authRoutes);
 app.use(`${env.apiPrefix}/users`, userRoutes);
@@ -181,6 +193,7 @@ app.use(`${env.apiPrefix}/constitution`, constitutionRouter);
 app.use(`${env.apiPrefix}/history`, historyRouter);
 app.use(`${env.apiPrefix}/institutions`, institutionRouter);
 app.use(`${env.apiPrefix}/map`, mapRoutes);
+app.use(`${env.apiPrefix}/ai/civic-sense`, civicSenseRoutes);
 
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
