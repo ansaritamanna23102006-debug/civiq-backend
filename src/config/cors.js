@@ -3,7 +3,7 @@ import env from "./env.js";
 export function parseAllowedOrigins(clientUrl = env.clientUrl) {
   return String(clientUrl)
     .split(",")
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
     .filter(Boolean);
 }
 
@@ -15,10 +15,11 @@ export function createCorsOptions(clientUrl = env.clientUrl, nodeEnv = env.nodeE
       if (!origin) {
         return callback(null, true);
       }
+      const normalizedOrigin = origin.trim().replace(/\/+$/, "");
       if (nodeEnv !== "production" && allowedOrigins.includes("*")) {
         return callback(null, true);
       }
-      if (allowedOrigins.includes(origin)) {
+      if (allowedOrigins.includes(normalizedOrigin)) {
         return callback(null, true);
       }
       return callback(new Error("Origin not allowed by CORS"));

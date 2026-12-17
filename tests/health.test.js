@@ -11,6 +11,7 @@ process.env.API_PREFIX = process.env.API_PREFIX || "/api/v1";
 
 const { default: app } = await import("../src/app.js");
 const { validateEnv } = await import("../src/config/env.js");
+const { parseAllowedOrigins } = await import("../src/config/cors.js");
 const { connectDB } = await import("../src/config/db.js");
 
 const originalReadyStateDescriptor = Object.getOwnPropertyDescriptor(
@@ -151,5 +152,15 @@ describe("CIVIQ Backend Phase 1 — Health & Infrastructure", () => {
     } finally {
       mongoose.connect = originalConnect;
     }
+  });
+
+  it("normalizes trailing slashes in CLIENT_URL CORS origins", () => {
+    const origins = parseAllowedOrigins(
+      "https://civiq-frontend-ten.vercel.app/, http://localhost:3000/"
+    );
+    assert.deepEqual(origins, [
+      "https://civiq-frontend-ten.vercel.app",
+      "http://localhost:3000",
+    ]);
   });
 });
