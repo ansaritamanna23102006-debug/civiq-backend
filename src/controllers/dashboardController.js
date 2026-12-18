@@ -1,3 +1,4 @@
+import { getIndiaMacro } from "../integrations/imf/imf.service.js";
 import {
   getAvailableStatesFromDashboard,
   getDashboardCategories,
@@ -67,6 +68,15 @@ export async function getStates(_req, res, next) {
   try {
     const states = await getAvailableStatesFromDashboard();
     return sendSuccess(res, { states }, "Available states fetched successfully", 200);
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function getMacro(_req, res, next) {
+  try {
+    const macro = await getIndiaMacro();
+    return sendSuccess(res, macro, "India macro indicators fetched successfully", 200);
   } catch (err) {
     return next(err);
   }

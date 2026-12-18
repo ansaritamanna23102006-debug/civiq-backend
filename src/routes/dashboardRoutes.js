@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   getCategories,
   getHighlights,
+  getMacro,
   getOverview,
   getRecentUpdates,
   getStates,
@@ -18,5 +19,6 @@ router.get("/trends", getTrends);
 router.get("/categories", getCategories);
 router.get("/recent-updates", getRecentUpdates);
 router.get("/states", getStates);
+router.get("/macro", getMacro);
 
 export default router;
