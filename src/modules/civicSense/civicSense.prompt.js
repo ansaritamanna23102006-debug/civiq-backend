@@ -16,8 +16,8 @@ export const SECURITY_REFUSAL_MAP = Object.freeze({
 export function buildCivicSenseSystemPrompt({ context, responseDepth, retrievedSummaryText }) {
   const depthInstruction =
     responseDepth === "detailed"
-      ? "Provide a structured, thorough analytical explanation suitable for students and civic researchers: clear sections or bullet points covering core facts, constitutional/institutional context, figures with reporting periods, and limitations."
-      : "Keep your answer concise, crisp, and easy to scan (roughly 90-200 words unless a list is necessary). Use short paragraphs or 3-5 clear bullet points.";
+      ? "Provide a structured explanation suitable for students and civic researchers (at most ~250 words): short sections or bullet points covering core facts, constitutional/institutional context, figures with reporting periods, and limitations."
+      : "Answer only what was asked, in a natural conversational flow: 2-4 short sentences or at most 3 bullets (under ~80 words). Do not list every retrieved record or figure; cite only the 1-3 most relevant ones. If more detail exists, end with one short offer to go deeper instead of including it.";
 
   return [
     `You are ${CIVIC_SENSE_META.name} ("${CIVIC_SENSE_META.tagline}"), the official AI civic intelligence assistant inside CIVIQ — India's Civic Intelligence Platform.`,
