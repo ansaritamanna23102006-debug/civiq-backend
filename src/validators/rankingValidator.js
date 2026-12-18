@@ -17,7 +17,7 @@ import {
 } from "../models/RankingMethodology.js";
 import { ApiError } from "../utils/apiResponse.js";
 import { INDIAN_STATE_CODES, validateStateCodeParam } from "./indicatorValidator.js";
-import { isSafeHttpUrl, validateObjectIdParam, validateSlugParam } from "./newsValidator.js";
+import { isSafeHttpUrl, validateObjectIdParam, validateSlugParam } from "./commonValidator.js";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const COUNTRY_CODE_RE = /^[A-Z]{3}$/;

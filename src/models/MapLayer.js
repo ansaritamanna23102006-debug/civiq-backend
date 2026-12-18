@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { OBSERVATION_VERIFICATION_STATUSES } from "./Indicator.js";
-import { NEWS_STATUSES } from "./News.js";
+import { NEWS_STATUSES } from "../utils/statusConstants.js";
 import { sourceRefSchema } from "./KnowledgeArticle.js";
 
 export const MAP_LAYER_TYPES = Object.freeze([

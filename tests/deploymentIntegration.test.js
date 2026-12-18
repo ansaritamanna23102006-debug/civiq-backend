@@ -88,7 +88,7 @@ describe("CIVIQ Backend Phase 12 — Integration, Security & Deployment Readines
   });
 
   it("blocks NoSQL query operator injection and prototype-pollution keys across query and body", async () => {
-    const qInject = await request(app).get("/api/v1/news?category[$ne]=foo");
+    const qInject = await request(app).get("/api/v1/rankings?title[$ne]=foo");
     assert.equal(qInject.status, 400);
 
     const bodyInject = await request(app)
@@ -154,10 +154,7 @@ describe("CIVIQ Backend Phase 12 — Integration, Security & Deployment Readines
 
   it("confirms all Phases 1-11 public routes mount cleanly and admin routes enforce 401/403 RBAC", async () => {
     const publicGets = [
-      "/api/v1/news",
-      "/api/v1/categories",
       "/api/v1/dashboard/overview",
-      "/api/v1/indicators",
       "/api/v1/states",
       "/api/v1/economy/overview",
       "/api/v1/technology/overview",
@@ -181,8 +178,6 @@ describe("CIVIQ Backend Phase 12 — Integration, Security & Deployment Readines
     }
 
     const adminPaths = [
-      "/api/v1/admin/news",
-      "/api/v1/admin/indicators",
       "/api/v1/admin/economy/categories",
       "/api/v1/admin/technology/categories",
       "/api/v1/admin/politics/parties",
@@ -206,5 +201,7 @@ describe("CIVIQ Backend Phase 12 — Integration, Security & Deployment Readines
     const unknown = await request(app).get("/api/v1/does-not-exist-phase12");
     assert.equal(unknown.status, 404);
     assert.equal(unknown.body.success, false);
+    assert.equal((await request(app).get("/api/v1/news")).status, 404);
+    assert.equal((await request(app).get("/api/v1/indicators")).status, 404);
   });
 });

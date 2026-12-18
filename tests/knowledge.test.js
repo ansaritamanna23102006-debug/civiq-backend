@@ -19,8 +19,6 @@ const { default: IndicatorCategory } = await import("../src/models/IndicatorCate
 const { default: Indicator } = await import("../src/models/Indicator.js");
 const { default: RankingCategory } = await import("../src/models/RankingCategory.js");
 const { default: RankingIndex } = await import("../src/models/RankingIndex.js");
-const { default: NewsCategory } = await import("../src/models/NewsCategory.js");
-const { default: News } = await import("../src/models/News.js");
 const { default: KnowledgeCategory, DEFAULT_KNOWLEDGE_CATEGORIES } = await import(
   "../src/models/KnowledgeCategory.js"
 );
@@ -43,8 +41,6 @@ describe("CIVIQ Backend Phase 11 — Knowledge Categories, Articles & Cross-Modu
       Indicator.syncIndexes(),
       RankingCategory.syncIndexes(),
       RankingIndex.syncIndexes(),
-      NewsCategory.syncIndexes(),
-      News.syncIndexes(),
       KnowledgeCategory.syncIndexes(),
       KnowledgeArticle.syncIndexes(),
     ]);
@@ -58,8 +54,6 @@ describe("CIVIQ Backend Phase 11 — Knowledge Categories, Articles & Cross-Modu
       Indicator.deleteMany({}),
       RankingCategory.deleteMany({}),
       RankingIndex.deleteMany({}),
-      NewsCategory.deleteMany({}),
-      News.deleteMany({}),
       KnowledgeCategory.deleteMany({}),
       KnowledgeArticle.deleteMany({}),
     ]);
@@ -95,8 +89,6 @@ describe("CIVIQ Backend Phase 11 — Knowledge Categories, Articles & Cross-Modu
       Indicator.deleteMany({}),
       RankingCategory.deleteMany({}),
       RankingIndex.deleteMany({}),
-      NewsCategory.deleteMany({}),
-      News.deleteMany({}),
       KnowledgeCategory.deleteMany({}),
       KnowledgeArticle.deleteMany({}),
     ]);

@@ -12,7 +12,7 @@ import {
 } from "../models/MapLayer.js";
 import { ApiError } from "../utils/apiResponse.js";
 import { INDIAN_STATE_CODES, validateStateCodeParam } from "./indicatorValidator.js";
-import { isSafeHttpUrl, validateObjectIdParam, validateSlugParam } from "./newsValidator.js";
+import { isSafeHttpUrl, validateObjectIdParam, validateSlugParam } from "./commonValidator.js";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ARTICLE_NUM_RE = /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/;
@@ -293,7 +293,6 @@ export const validateKnowledgeArticleBody = ({ isCreate = true } = {}) => (req, 
     "dataSources",
     "relatedArticles",
     "relatedIndicators",
-    "relatedNews",
     "relatedPolicies",
     "relatedRankings",
     "relatedPromises",

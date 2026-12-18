@@ -21,8 +21,6 @@ const { default: IndicatorObservation } = await import("../src/models/IndicatorO
 const { default: RankingCategory } = await import("../src/models/RankingCategory.js");
 const { default: RankingIndex } = await import("../src/models/RankingIndex.js");
 const { default: RankingEntry } = await import("../src/models/RankingEntry.js");
-const { default: NewsCategory } = await import("../src/models/NewsCategory.js");
-const { default: News } = await import("../src/models/News.js");
 const { default: KnowledgeCategory } = await import("../src/models/KnowledgeCategory.js");
 const { default: KnowledgeArticle } = await import("../src/models/KnowledgeArticle.js");
 const { default: GeographicRegion } = await import("../src/models/GeographicRegion.js");
@@ -45,8 +43,6 @@ describe("CIVIQ Backend Phase 11 — India Map Regions, GeoJSON Validation, Laye
       RankingCategory.syncIndexes(),
       RankingIndex.syncIndexes(),
       RankingEntry.syncIndexes(),
-      NewsCategory.syncIndexes(),
-      News.syncIndexes(),
       KnowledgeCategory.syncIndexes(),
       KnowledgeArticle.syncIndexes(),
       GeographicRegion.syncIndexes(),
@@ -64,8 +60,6 @@ describe("CIVIQ Backend Phase 11 — India Map Regions, GeoJSON Validation, Laye
       RankingCategory.deleteMany({}),
       RankingIndex.deleteMany({}),
       RankingEntry.deleteMany({}),
-      NewsCategory.deleteMany({}),
-      News.deleteMany({}),
       KnowledgeCategory.deleteMany({}),
       KnowledgeArticle.deleteMany({}),
       GeographicRegion.deleteMany({}),
@@ -97,8 +91,6 @@ describe("CIVIQ Backend Phase 11 — India Map Regions, GeoJSON Validation, Laye
       RankingCategory.deleteMany({}),
       RankingIndex.deleteMany({}),
       RankingEntry.deleteMany({}),
-      NewsCategory.deleteMany({}),
-      News.deleteMany({}),
       KnowledgeCategory.deleteMany({}),
       KnowledgeArticle.deleteMany({}),
       GeographicRegion.deleteMany({}),
@@ -294,7 +286,7 @@ describe("CIVIQ Backend Phase 11 — India Map Regions, GeoJSON Validation, Laye
     );
   });
 
-  it("integrates MapLayer, Phase 4 indicators, Phase 10 rankings, Phase 3 news, and Phase 11 knowledge per region", async () => {
+  it("integrates MapLayer, Phase 4 indicators, Phase 10 rankings, and Phase 11 knowledge per region", async () => {
     const mh = await GeographicRegion.create({
       name: "Maharashtra",
       slug: "maharashtra-mh",
@@ -393,23 +385,6 @@ describe("CIVIQ Backend Phase 11 — India Map Regions, GeoJSON Validation, Laye
       updatedBy: adminUser._id,
     });
 
-    const nCat = await NewsCategory.create({ name: "Economy", slug: "econ-news", isActive: true });
-    await News.create({
-      title: "Maharashtra Infrastructure Budget Briefing",
-      slug: "mh-infra-briefing",
-      summary: "State budget summary.",
-      content: "Details on port and rail projects.",
-      category: nCat._id,
-      region: "State",
-      state: "Maharashtra",
-      status: "PUBLISHED",
-      verificationStatus: "VERIFIED",
-      sourceName: "State Gazette",
-      sourceUrl: "https://maharashtra.gov.in/budget",
-      createdBy: adminUser._id,
-      updatedBy: adminUser._id,
-    });
-
     const kCat = await KnowledgeCategory.create({ name: "States", slug: "states", isActive: true });
     await KnowledgeArticle.create({
       title: "Maharashtra State Governance Profile",
@@ -466,16 +441,14 @@ describe("CIVIQ Backend Phase 11 — India Map Regions, GeoJSON Validation, Laye
       .set("Authorization", `Bearer ${adminToken}`);
 
     // Cross-module regional queries return verified linked records
-    const [regInds, regRanks, regNews, regKnow, layers] = await Promise.all([
+    const [regInds, regRanks, regKnow, layers] = await Promise.all([
       request(app).get(`/api/v1/map/regions/${mh.code}/indicators`),
       request(app).get(`/api/v1/map/regions/${mh.code}/rankings`),
-      request(app).get(`/api/v1/map/regions/${mh.code}/news`),
       request(app).get(`/api/v1/map/regions/${mh.code}/knowledge`),
       request(app).get("/api/v1/map/layers"),
     ]);
     assert.equal(regInds.body.data.indicators.length, 1);
     assert.equal(regRanks.body.data.rankings.length, 1);
-    assert.equal(regNews.body.data.news.length, 1);
     assert.equal(regKnow.body.data.articles.length, 1);
     assert.equal(layers.body.data.layers[0].availabilityStatus, "AVAILABLE");
 

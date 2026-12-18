@@ -15,7 +15,11 @@ import {
   getPublicParliamentaryRecordById,
   listPublicParliamentaryRecords,
 } from "../services/parliamentaryService.js";
-import { getPublicPartyBySlug, listPublicParties } from "../services/politicalPartyService.js";
+import {
+  getCurrentRulingPartyOverview,
+  getPublicPartyBySlug,
+  listPublicParties,
+} from "../services/politicalPartyService.js";
 import { getPublicPoliticianBySlug, listPublicPoliticians } from "../services/politicianService.js";
 import { getPoliticsOverview } from "../services/politicsService.js";
 import { sendSuccess } from "../utils/apiResponse.js";
@@ -30,6 +34,15 @@ const wrap = (fn) => async (req, res, next) => {
 
 export const getOverview = wrap(async (_req, res) =>
   sendSuccess(res, await getPoliticsOverview(), "Politics overview fetched successfully", 200)
+);
+
+export const getRulingParty = wrap(async (_req, res) =>
+  sendSuccess(
+    res,
+    await getCurrentRulingPartyOverview(),
+    "Current ruling party overview fetched successfully",
+    200
+  )
 );
 
 export const listParties = wrap(async (req, res) =>

@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import Indicator from "../models/Indicator.js";
-import { NEWS_STATUSES } from "../models/News.js";
+import { NEWS_STATUSES } from "../utils/statusConstants.js";
 import TechnologyCategory from "../models/TechnologyCategory.js";
 import TechnologyReport from "../models/TechnologyReport.js";
 import { ApiError } from "../utils/apiResponse.js";

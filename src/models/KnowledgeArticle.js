@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { OBSERVATION_VERIFICATION_STATUSES } from "./Indicator.js";
-import { NEWS_STATUSES } from "./News.js";
+import { NEWS_STATUSES } from "../utils/statusConstants.js";
 
 export const KNOWLEDGE_CONTENT_TYPES = Object.freeze([
   "EXPLAINER",
@@ -119,10 +119,6 @@ const knowledgeArticleSchema = new mongoose.Schema(
     },
     relatedIndicators: {
       type: [{ type: mongoose.Schema.Types.ObjectId, ref: "Indicator" }],
-      default: [],
-    },
-    relatedNews: {
-      type: [{ type: mongoose.Schema.Types.ObjectId, ref: "News" }],
       default: [],
     },
     relatedPolicies: {

@@ -23,6 +23,7 @@ const { seedIndicatorCategories } = await import("../src/services/dataSourceServ
 const { createObservation, verifyObservation } = await import(
   "../src/services/indicatorAdminService.js"
 );
+const { getIndicatorHistory } = await import("../src/services/indicatorService.js");
 const { signAccessToken } = await import("../src/utils/tokenUtils.js");
 
 describe("CIVIQ Backend Phase 8 — Government Policies Module", () => {
@@ -199,12 +200,9 @@ describe("CIVIQ Backend Phase 8 — Government Policies Module", () => {
     assert.equal(pubDetail.body.data.linkedIndicators[0].historicalObservations, undefined);
     assert.equal(pubDetail.body.data.policy.createdBy, undefined);
 
-    // Phase 4 history endpoint continues exposing historical observations
-    const historyRes = await request(app).get(
-      `/api/v1/indicators/${activeVerifiedIndicator.slug}/history`
-    );
-    assert.equal(historyRes.status, 200);
-    assert.equal(historyRes.body.data.observations.length, 1);
+    // Phase 4 internal indicator history service continues exposing historical observations
+    const historyData = await getIndicatorHistory(activeVerifiedIndicator.slug);
+    assert.equal(historyData.observations.length, 1);
 
     // Reverting observation to PENDING removes indicator from linkedIndicators immediately
     await verifyObservation(activeVerifiedIndicator._obsId, "PENDING", adminUser._id);

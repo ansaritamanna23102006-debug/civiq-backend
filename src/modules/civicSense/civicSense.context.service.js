@@ -22,7 +22,6 @@ import {
   listPublicPromises,
 } from "../../services/manifestoService.js";
 import { getMapOverview, getPublicRegionByCode } from "../../services/mapService.js";
-import { listPublishedNews } from "../../services/newsService.js";
 import { getPoliticsOverview } from "../../services/politicsService.js";
 import {
   getIndiaGlobalPosition,
@@ -31,6 +30,19 @@ import {
 import { getTechnologyOverview } from "../../services/technologyService.js";
 import { listMpladsWorks } from "../../integrations/indiaElections/indiaElections.service.js";
 import { listLokSabhaMps, listMlas } from "../../integrations/myneta/myneta.service.js";
+import {
+  CRP_REVISION_NOTES,
+  getRulingPartySummaryCounts,
+  RULING_PARTY_DESIGNATION,
+  RULING_PARTY_SOURCE_DOC,
+  searchRulingPartyCouncil,
+} from "../../data/rulingPartyCouncilData.js";
+import { AQI_CITY_CATALOGUE, CITY_ALIASES } from "../aqi/aqi.locations.js";
+import {
+  compareCitiesAirQuality,
+  getCityAirQuality,
+  getNationalAqiOverview,
+} from "../aqi/aqi.service.js";
 
 const CIVIQ_DIRECTORY = [
   {
@@ -53,13 +65,6 @@ const CIVIQ_DIRECTORY = [
     module: "dashboard",
     keywords: ["dashboard", "overview", "national indicators", "gdp", "population", "macro"],
     description: "Explore verified national indicators across economy, population, health, education, and environment.",
-  },
-  {
-    route: "/explore",
-    title: "Explore Indicators & Sectors",
-    module: "dashboard",
-    keywords: ["explore", "indicators", "economy", "education", "healthcare", "environment", "sector"],
-    description: "Filter and compare official verified development indicators across sectors and states.",
   },
   {
     route: "/politics",
@@ -139,13 +144,6 @@ const CIVIQ_DIRECTORY = [
     description: "Discover Indian scientific institutions, space milestones, and national technology initiatives.",
   },
   {
-    route: "/news",
-    title: "Verified News & Briefings",
-    module: "news",
-    keywords: ["news", "current affairs", "briefings", "updates"],
-    description: "Read source-verified civic news briefings tagged by category and state.",
-  },
-  {
     route: "/knowledge",
     title: "CIVIQ Knowledge Hub",
     module: "knowledge",
@@ -218,11 +216,6 @@ const CONTEXT_SUGGESTIONS = {
     "What major science and technology initiatives are documented on CIVIQ?",
     "How does India's Digital Public Infrastructure work (UPI, Aadhaar, ONDC)?",
     "Which Indian space and research institutions appear in CIVIQ?",
-  ],
-  news: [
-    "Summarize recent verified civic briefings published on CIVIQ.",
-    "How does CIVIQ verify news sources before publishing?",
-    "Where can I filter briefings by state or civic category?",
   ],
   general: [
     "Give me a quick guided tour of what I can explore on CIVIQ.",
@@ -329,8 +322,7 @@ function detectTopics(message, context) {
   if (page === "/rankings" || page === "/ranking" || page === "/comparison") topics.add("rankings");
   if (page === "/india-map" || page === "/map") topics.add("map");
   if (page === "/aqi") topics.add("environment");
-  if (page === "/dashboard" || page === "/explore") topics.add("dashboard");
-  if (page === "/news") topics.add("news");
+  if (page === "/dashboard") topics.add("dashboard");
   if (page === "/technology") topics.add("technology");
 
   if (/\b(constitution|article\s*\d+|preamble|fundamental rights|dpsp|schedule|amendment|basic structure|parliament)\b/i.test(lower)) {
@@ -339,7 +331,7 @@ function detectTopics(message, context) {
   if (/\b(history|1947|independence|emergency|reforms|1991|timeline|kargil|partition|milestone)\b/i.test(lower)) {
     topics.add("history");
   }
-  if (/\b(mp|mps|mla|mlas|mplads|myneta|election|lok sabha|rajya sabha|party|parties|politician|minister|constituency)\b/i.test(lower)) {
+  if (/\b(mp|mps|mla|mlas|mplads|myneta|election|lok sabha|rajya sabha|party|parties|politician|minister|ministers|cabinet|portfolio|portfolios|ruling|nda|bjp|modi|crp|opposition|coalition)\b/i.test(lower)) {
     topics.add("politics");
   }
   if (/\b(manifesto|promise|promises|fulfilled|stalled)\b/i.test(lower)) {
@@ -355,7 +347,7 @@ function detectTopics(message, context) {
     topics.add("dashboard");
     topics.add("economy");
   }
-  if (/\b(aqi|air quality|pollution|environment|climate|forest|renewable)\b/i.test(lower)) {
+  if (/\b(aqi|air quality|pollution|pm2\.?5|pm10|ozone|no2|so2|environment|climate|forest|renewable)\b/i.test(lower)) {
     topics.add("environment");
   }
   if (/\b(education|school|university|healthcare|hospital|mortality|life expectancy)\b/i.test(lower)) {
@@ -366,9 +358,6 @@ function detectTopics(message, context) {
   }
   if (/\b(map|state|union territory|district)\b/i.test(lower)) {
     topics.add("map");
-  }
-  if (/\b(news|latest|headline|briefing|current affairs)\b/i.test(lower)) {
-    topics.add("news");
   }
   if (/\b(institution|supreme court|election commission|cag|upsc|niti aayog|judiciary)\b/i.test(lower)) {
     topics.add("institutions");
@@ -410,6 +399,34 @@ async function withSoftTimeout(promise, ms = 2500) {
   } finally {
     if (timer) clearTimeout(timer);
   }
+}
+
+function extractAqiCitiesFromMessage(message = "") {
+  const lower = String(message || "").toLowerCase();
+  const matches = [];
+  const seen = new Set();
+
+  for (const [alias, meta] of Object.entries(CITY_ALIASES)) {
+    const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`\\b${escaped}\\b`, "i");
+    if (re.test(lower) && !seen.has(meta.providerCity.toLowerCase())) {
+      seen.add(meta.providerCity.toLowerCase());
+      matches.push({ city: alias, state: meta.state });
+    }
+  }
+
+  for (const item of AQI_CITY_CATALOGUE) {
+    const nameLower = item.city.toLowerCase();
+    if (nameLower.length < 3) continue;
+    const escaped = nameLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`\\b${escaped}\\b`, "i");
+    if (re.test(lower) && !seen.has(nameLower)) {
+      seen.add(nameLower);
+      matches.push({ city: item.city, state: item.state });
+    }
+  }
+
+  return matches.slice(0, 4);
 }
 
 export async function retrieveCiviqContext(message, context) {
@@ -505,7 +522,6 @@ export async function retrieveCiviqContext(message, context) {
 
   if (topics.has("dashboard") || topics.has("economy")) {
     addPage("/dashboard");
-    addPage("/explore");
     tasks.push(
       withSoftTimeout(
         Promise.allSettled([
@@ -525,6 +541,7 @@ export async function retrieveCiviqContext(message, context) {
   }
 
   if (topics.has("politics")) {
+    addPage("/ruling-pm");
     addPage("/politics");
     tasks.push(
       withSoftTimeout(
@@ -533,6 +550,13 @@ export async function retrieveCiviqContext(message, context) {
           res,
         }))
       )
+    );
+    tasks.push(
+      Promise.resolve({
+        type: "ruling_party_pdf",
+        matchedMinisters: searchRulingPartyCouncil(message, 8),
+        counts: getRulingPartySummaryCounts(),
+      })
     );
     if (/\b(mp|mps|lok sabha|affidavit|myneta)\b/i.test(message)) {
       tasks.push(
@@ -647,10 +671,33 @@ export async function retrieveCiviqContext(message, context) {
         }))
       )
     );
+    const mentionedCities = extractAqiCitiesFromMessage(message);
+    if (mentionedCities.length >= 2) {
+      tasks.push(
+        withSoftTimeout(
+          compareCitiesAirQuality(mentionedCities).then((cmp) => ({ type: "aqi_compare", cmp })),
+          4500
+        )
+      );
+    } else if (mentionedCities.length === 1) {
+      tasks.push(
+        withSoftTimeout(
+          getCityAirQuality(mentionedCities[0]).then((aqi) => ({ type: "aqi_city", aqi })),
+          4500
+        )
+      );
+    } else {
+      tasks.push(
+        withSoftTimeout(
+          getNationalAqiOverview().then((ov) => ({ type: "aqi_overview", ov })),
+          4500
+        )
+      );
+    }
   }
 
   if (topics.has("social")) {
-    addPage("/explore");
+    addPage("/dashboard");
     tasks.push(
       withSoftTimeout(
         Promise.allSettled([
@@ -671,18 +718,6 @@ export async function retrieveCiviqContext(message, context) {
       withSoftTimeout(
         getTechnologyOverview().then((res) => ({
           type: "technology",
-          res,
-        }))
-      )
-    );
-  }
-
-  if (topics.has("news")) {
-    addPage("/news");
-    tasks.push(
-      withSoftTimeout(
-        listPublishedNews({ limit: 5 }).then((res) => ({
-          type: "news",
           res,
         }))
       )
@@ -798,6 +833,27 @@ export async function retrieveCiviqContext(message, context) {
           lines.push(`[POLITICAL PARTY] ${party.name} (${party.abbreviation || ""}) — ${party.partyType || "Registered Party"}`);
         }
       }
+    }
+
+    if (item.type === "ruling_party_pdf") {
+      verifiedRecordCount += item.matchedMinisters.length;
+      lines.push(
+        `[SUPPLIED DOCUMENT: ${RULING_PARTY_SOURCE_DOC.filename} | ${RULING_PARTY_SOURCE_DOC.title} | Reported As On: ${RULING_PARTY_SOURCE_DOC.displayDate}]`,
+        `Attribution: ${RULING_PARTY_SOURCE_DOC.attributionNotice}`,
+        `Date-Scoped Ruling Party Designation: ${RULING_PARTY_DESIGNATION.partyName} (${RULING_PARTY_DESIGNATION.abbreviation}, slug: ${RULING_PARTY_DESIGNATION.partySlugs[1]}) leading ${RULING_PARTY_DESIGNATION.coalitionName} (${RULING_PARTY_DESIGNATION.effectiveTerm}). Do NOT mix with opposition parties.`,
+        `Council Strength in ${RULING_PARTY_SOURCE_DOC.filename}: ${item.counts.totalMembers} total (1 Prime Minister, ${item.counts.cabinetMinisters} Cabinet Ministers, ${item.counts.ministersOfStateIndependentCharge} MoS Independent Charge, ${item.counts.ministersOfState} Ministers of State).`,
+        `Revision Notes (Page 5): ${CRP_REVISION_NOTES.map((n) => n.text).join(" | ")}`,
+        `Matched Portfolio Entries from ${RULING_PARTY_SOURCE_DOC.filename}: ` +
+          item.matchedMinisters
+            .map((m) => `${m.name} [${m.categoryLabel}, ${RULING_PARTY_SOURCE_DOC.filename} Page ${m.page}]: ${m.portfolios.join("; ")}`)
+            .join(" | "),
+        `Scope Limitations of ${RULING_PARTY_SOURCE_DOC.filename}: ${RULING_PARTY_SOURCE_DOC.scopeLimitations.join(" ")}`
+      );
+      addSource(
+        `${RULING_PARTY_SOURCE_DOC.filename} — ${RULING_PARTY_SOURCE_DOC.title} (As on ${RULING_PARTY_SOURCE_DOC.displayDate})`,
+        RULING_PARTY_SOURCE_DOC.publicPath,
+        `5 pages; ${RULING_PARTY_SOURCE_DOC.attributionNotice}`
+      );
     }
 
     if (item.type === "myneta_mps") {
@@ -921,6 +977,60 @@ export async function retrieveCiviqContext(message, context) {
       }
     }
 
+    if (item.type === "aqi_city" && item.aqi) {
+      const a = item.aqi;
+      verifiedRecordCount += 1;
+      if (a.locationStatus === "SUPPORTED") {
+        const pollStr = Object.entries(a.pollutants || {})
+          .filter(([, v]) => v && v.avg !== null)
+          .map(([k, v]) => `${k}: ${v.avg} (${v.unit || "sub-index"})`)
+          .join(", ");
+        const freshnessTag = a.isStale
+          ? `STALE CACHE — upstream temporarily unavailable (cached at ${a.cachedAt || "earlier"})`
+          : a.freshness;
+        const stationText =
+          a.providerType === "ATMOSPHERIC_MODEL"
+            ? "Source: Open-Meteo Copernicus CAMS Atmospheric Model (~40 km grid; NO local CPCB ground station)"
+            : `Stations: ${a.summary.reportingStationCount}/${a.summary.stationCount} (${a.summary.representativeStation || ""})`;
+        lines.push(
+          `[${a.isStale ? "STALE CACHED AQI" : "LIVE AQI OBSERVATION"}] ${a.location.city}, ${a.location.state} — AQI: ${a.summary.aqi ?? "Unavailable"} (${a.summary.scaleLabel || "CPCB NAQI"}, ${a.summary.category}), Main Pollutant: ${a.summary.mainPollutant || "N/A"}, Observation Time: ${a.summary.updatedAt || "N/A"}, Status: ${freshnessTag}. ${stationText}. Pollutants: ${pollStr || "partial/unavailable"}.`
+        );
+        addSource(a.source?.name || "CPCB / data.gov.in Live AQI", a.source?.url, `${a.summary.scaleLabel || "CPCB NAQI"}; Updated: ${a.summary.updatedAt || "recent"}`);
+      } else {
+        unavailableNotes.push(
+          `Live AQI data is currently unavailable for ${a.location?.city}, ${a.location?.state} from the connected CPCB provider.`
+        );
+      }
+    }
+
+    if (item.type === "aqi_compare" && item.cmp) {
+      for (const c of item.cmp.cities || []) {
+        verifiedRecordCount += 1;
+        lines.push(
+          `[AQI COMPARISON] ${c.location?.city}, ${c.location?.state || ""}: AQI ${c.summary?.aqi ?? "Unavailable"} (${c.summary?.scaleLabel || "CPCB NAQI"} — ${c.summary?.category}), Observed: ${c.summary?.updatedAt || "N/A"}, Freshness: ${c.isStale ? "STALE_CACHE" : c.freshness}.`
+        );
+      }
+      if (item.cmp.mixedScales) {
+        lines.push(
+          "[AQI SCALE NOTE] Selected cities mix CPCB ground-station NAQI (0-500) and Open-Meteo Copernicus CAMS US EPA AQI (0-500). State each city's scale explicitly and do not merge them."
+        );
+      }
+      for (const c of item.cmp.cities || []) {
+        if (c.source?.name) {
+          addSource(c.source.name, c.source.url, c.summary?.scaleLabel || "AQI Telemetry");
+        }
+      }
+    }
+
+    if (item.type === "aqi_overview" && item.ov) {
+      const ov = item.ov;
+      verifiedRecordCount += 1;
+      lines.push(
+        `[NATIONAL AQI OVERVIEW] Active CPCB stations across India: ${ov.totalStations} total (${ov.reportingStations} reporting AQI) across ${ov.coveredStatesAndUts} states/UTs. Highest current AQI cities (>200 Poor/Severe): ${(ov.highestAqiCities || []).slice(0, 5).map((c) => `${c.city} (${c.state}): ${c.aqi} ${c.category}`).join(" | ") || "none above 200 right now"}.`
+      );
+      addSource(ov.source?.name || "CPCB / data.gov.in National AQI Feed", ov.source?.url, `Retrieved: ${ov.source?.retrievedAt || "live"}`);
+    }
+
     if (item.type === "social") {
       for (const h of (item.education?.highlights || []).slice(0, 3)) {
         verifiedRecordCount += 1;
@@ -945,14 +1055,6 @@ export async function retrieveCiviqContext(message, context) {
         verifiedRecordCount += 1;
         lines.push(`[TECH INITIATIVE] ${init.title} (${init.implementingOrganization || ""})`);
         if (init.sourceName) addSource(init.sourceName, init.sourceUrl, "S&T Initiative");
-      }
-    }
-
-    if (item.type === "news") {
-      for (const art of (item.res?.articles || []).slice(0, 4)) {
-        verifiedRecordCount += 1;
-        lines.push(`[VERIFIED NEWS] ${art.title} (${art.publishedAt ? new Date(art.publishedAt).toISOString().slice(0, 10) : "Recent"}, source: ${art.sourceName || "CIVIQ"})`);
-        if (art.sourceName) addSource(art.sourceName, art.sourceUrl, "Verified News Source");
       }
     }
 

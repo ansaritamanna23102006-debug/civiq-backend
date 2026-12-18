@@ -1,13 +1,13 @@
 import DataSource from "../models/DataSource.js";
 import Indicator from "../models/Indicator.js";
-import { NEWS_STATUSES } from "../models/News.js";
+import { NEWS_STATUSES } from "../utils/statusConstants.js";
 import TechnologyCategory from "../models/TechnologyCategory.js";
 import TechnologyInitiative from "../models/TechnologyInitiative.js";
 import TechnologyOrganization from "../models/TechnologyOrganization.js";
 import TechnologyReport from "../models/TechnologyReport.js";
 import { ApiError } from "../utils/apiResponse.js";
 import { generateUniqueSlug } from "../utils/slugUtils.js";
-import { isSafeHttpUrl } from "../validators/newsValidator.js";
+import { isSafeHttpUrl } from "../validators/commonValidator.js";
 
 function pickFields(source, allowed) {
   const result = {};

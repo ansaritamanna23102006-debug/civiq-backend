@@ -13,7 +13,7 @@ import {
   validateValueForDataType,
 } from "../utils/indicatorCalculations.js";
 import { generateUniqueSlug } from "../utils/slugUtils.js";
-import { isSafeHttpUrl } from "../validators/newsValidator.js";
+import { isSafeHttpUrl } from "../validators/commonValidator.js";
 
 const INDICATOR_MUTABLE_FIELDS = [
   "name",

@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import EconomicReport from "../models/EconomicReport.js";
 import EconomyCategory from "../models/EconomyCategory.js";
 import Indicator from "../models/Indicator.js";
-import { NEWS_STATUSES } from "../models/News.js";
+import { NEWS_STATUSES } from "../utils/statusConstants.js";
 import { ApiError } from "../utils/apiResponse.js";
 
 const PUBLIC_PROJECTION = "-createdBy -updatedBy -verifiedBy -__v";

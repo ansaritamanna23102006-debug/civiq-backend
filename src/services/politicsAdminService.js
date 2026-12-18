@@ -9,7 +9,7 @@ import PoliticalParty from "../models/PoliticalParty.js";
 import PoliticianProfile from "../models/PoliticianProfile.js";
 import { ApiError } from "../utils/apiResponse.js";
 import { generateUniqueSlug } from "../utils/slugUtils.js";
-import { isSafeHttpUrl } from "../validators/newsValidator.js";
+import { isSafeHttpUrl } from "../validators/commonValidator.js";
 import { checkExclusivePositionsNoOverlap } from "../validators/politicsValidator.js";
 
 function normalizeWhitespace(value) {

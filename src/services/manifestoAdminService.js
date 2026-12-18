@@ -9,7 +9,7 @@ import PromiseEvidence from "../models/PromiseEvidence.js";
 import { ApiError } from "../utils/apiResponse.js";
 import logger from "../utils/logger.js";
 import { generateUniqueSlug } from "../utils/slugUtils.js";
-import { isSafeHttpUrl } from "../validators/newsValidator.js";
+import { isSafeHttpUrl } from "../validators/commonValidator.js";
 
 function pickFields(source, allowed) {
   const out = {};

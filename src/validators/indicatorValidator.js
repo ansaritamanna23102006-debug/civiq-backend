@@ -11,7 +11,7 @@ import {
   isSafeHttpUrl,
   validateObjectIdParam,
   validateSlugParam,
-} from "./newsValidator.js";
+} from "./commonValidator.js";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

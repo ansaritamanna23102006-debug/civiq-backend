@@ -5,7 +5,7 @@ import PoliticalParty from "../models/PoliticalParty.js";
 import PromiseEvidence from "../models/PromiseEvidence.js";
 import { ApiError } from "../utils/apiResponse.js";
 import { generateUniqueSlug } from "../utils/slugUtils.js";
-import { isSafeHttpUrl } from "../validators/newsValidator.js";
+import { isSafeHttpUrl } from "../validators/commonValidator.js";
 
 const FACT_CHECK_FIELDS = [
   "claim",

@@ -32,6 +32,14 @@ services:
         value: 3600
       - key: EXTERNAL_STALE_TTL_SECONDS
         value: 86400
+      - key: AQI_API_BASE_URL
+        value: https://api.dharun.dev/v1/air-quality
+      - key: OPEN_METEO_AQI_BASE_URL
+        value: https://air-quality-api.open-meteo.com/v1/air-quality
+      - key: AQI_CACHE_TTL_SECONDS
+        value: 600
+      - key: AQI_STALE_TTL_SECONDS
+        value: 3600
       - key: MONGODB_URI
         sync: false
       - key: CLIENT_URL

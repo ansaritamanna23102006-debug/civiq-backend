@@ -5,6 +5,7 @@ import {
   getElectionDetail,
   getElectionResults,
   getOverview,
+  getRulingParty,
   getParliamentaryRecordDetail,
   getPartyDetail,
   getPolicyDetail,
@@ -46,6 +47,7 @@ import {
 const router = Router();
 
 router.get("/overview", getOverview);
+router.get("/ruling-party", getRulingParty);
 
 router.get("/parties", validatePoliticsQuery, listParties);
 router.get("/parties/:slug", validateSlugParam, getPartyDetail);

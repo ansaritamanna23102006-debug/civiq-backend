@@ -4,11 +4,11 @@ import EconomicReport from "../models/EconomicReport.js";
 import EconomyCategory from "../models/EconomyCategory.js";
 import Indicator from "../models/Indicator.js";
 import IndustrySector from "../models/IndustrySector.js";
-import { NEWS_STATUSES } from "../models/News.js";
+import { NEWS_STATUSES } from "../utils/statusConstants.js";
 import TradeRecord from "../models/TradeRecord.js";
 import { ApiError } from "../utils/apiResponse.js";
 import { generateUniqueSlug, slugify } from "../utils/slugUtils.js";
-import { isSafeHttpUrl } from "../validators/newsValidator.js";
+import { isSafeHttpUrl } from "../validators/commonValidator.js";
 
 function pickFields(source, allowed) {
   const result = {};

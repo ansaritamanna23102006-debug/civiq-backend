@@ -9,12 +9,8 @@ import corsOptions from "./config/cors.js";
 import healthRoutes from "./routes/healthRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
-import newsRoutes from "./routes/newsRoutes.js";
-import newsAdminRoutes from "./routes/newsAdminRoutes.js";
-import newsCategoryRoutes from "./routes/newsCategoryRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
-import indicatorRoutes from "./routes/indicatorRoutes.js";
-import indicatorAdminRoutes from "./routes/indicatorAdminRoutes.js";
+import dataSourceAdminRoutes from "./routes/dataSourceAdminRoutes.js";
 import stateRoutes from "./routes/stateRoutes.js";
 import economyRoutes from "./routes/economyRoutes.js";
 import economyAdminRoutes from "./routes/economyAdminRoutes.js";
@@ -53,6 +49,7 @@ import {
 } from "./routes/knowledgeRoutes.js";
 import mapRoutes from "./routes/mapRoutes.js";
 import civicSenseRoutes from "./modules/civicSense/civicSense.routes.js";
+import aqiRoutes from "./modules/aqi/aqi.routes.js";
 import {
   constitutionAdminRouter,
   historyAdminRouter,
@@ -151,8 +148,6 @@ app.get("/", (_req, res) =>
 app.use(`${env.apiPrefix}/health`, healthRoutes);
 app.use(`${env.apiPrefix}/auth`, authRoutes);
 app.use(`${env.apiPrefix}/users`, userRoutes);
-app.use(`${env.apiPrefix}/news`, newsRoutes);
-app.use(`${env.apiPrefix}/admin/news`, newsAdminRoutes);
 app.use(`${env.apiPrefix}/admin/economy`, economyAdminRoutes);
 app.use(`${env.apiPrefix}/admin/technology`, technologyAdminRoutes);
 app.use(`${env.apiPrefix}/admin/education`, educationAdminRoutes);
@@ -172,10 +167,8 @@ app.use(`${env.apiPrefix}/admin/constitution`, constitutionAdminRouter);
 app.use(`${env.apiPrefix}/admin/history`, historyAdminRouter);
 app.use(`${env.apiPrefix}/admin/institutions`, institutionAdminRouter);
 app.use(`${env.apiPrefix}/admin/map`, mapAdminRouter);
-app.use(`${env.apiPrefix}/admin`, indicatorAdminRoutes);
-app.use(`${env.apiPrefix}/categories`, newsCategoryRoutes);
+app.use(`${env.apiPrefix}/admin/data-sources`, dataSourceAdminRoutes);
 app.use(`${env.apiPrefix}/dashboard`, dashboardRoutes);
-app.use(`${env.apiPrefix}/indicators`, indicatorRoutes);
 app.use(`${env.apiPrefix}/states`, stateRoutes);
 app.use(`${env.apiPrefix}/economy`, economyRoutes);
 app.use(`${env.apiPrefix}/technology`, technologyRoutes);
@@ -194,6 +187,7 @@ app.use(`${env.apiPrefix}/history`, historyRouter);
 app.use(`${env.apiPrefix}/institutions`, institutionRouter);
 app.use(`${env.apiPrefix}/map`, mapRoutes);
 app.use(`${env.apiPrefix}/ai/civic-sense`, civicSenseRoutes);
+app.use(`${env.apiPrefix}/aqi`, aqiRoutes);
 
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);

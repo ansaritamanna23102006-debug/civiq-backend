@@ -186,6 +186,31 @@ export function validateEnv(source = process.env) {
     throw new Error("Environment variable AI_RETRY_ATTEMPTS must be an integer between 0 and 3");
   }
 
+  const aqiApiBaseUrl = (
+    source.AQI_API_BASE_URL || "https://api.dharun.dev/v1/air-quality"
+  )
+    .trim()
+    .replace(/\/+$/, "");
+  const openMeteoAqiBaseUrl = (
+    source.OPEN_METEO_AQI_BASE_URL || "https://air-quality-api.open-meteo.com/v1/air-quality"
+  )
+    .trim()
+    .replace(/\/+$/, "");
+  const aqiCacheTtlSeconds =
+    source.AQI_CACHE_TTL_SECONDS !== undefined && String(source.AQI_CACHE_TTL_SECONDS).trim() !== ""
+      ? Number(source.AQI_CACHE_TTL_SECONDS)
+      : 600;
+  if (!Number.isInteger(aqiCacheTtlSeconds) || aqiCacheTtlSeconds < 30 || aqiCacheTtlSeconds > 86400) {
+    throw new Error("Environment variable AQI_CACHE_TTL_SECONDS must be an integer between 30 and 86400");
+  }
+  const aqiStaleTtlSeconds =
+    source.AQI_STALE_TTL_SECONDS !== undefined && String(source.AQI_STALE_TTL_SECONDS).trim() !== ""
+      ? Number(source.AQI_STALE_TTL_SECONDS)
+      : 3600;
+  if (!Number.isInteger(aqiStaleTtlSeconds) || aqiStaleTtlSeconds < aqiCacheTtlSeconds || aqiStaleTtlSeconds > 604800) {
+    throw new Error("Environment variable AQI_STALE_TTL_SECONDS must be an integer >= AQI_CACHE_TTL_SECONDS");
+  }
+
   return {
     port,
     nodeEnv,
@@ -210,6 +235,10 @@ export function validateEnv(source = process.env) {
     aiTimeoutMs,
     aiMaxOutputTokens,
     aiRetryAttempts,
+    aqiApiBaseUrl,
+    openMeteoAqiBaseUrl,
+    aqiCacheTtlSeconds,
+    aqiStaleTtlSeconds,
   };
 }
 
@@ -237,6 +266,10 @@ const env =
         aiTimeoutMs: Number(process.env.AI_TIMEOUT_MS) || 25000,
         aiMaxOutputTokens: Number(process.env.AI_MAX_OUTPUT_TOKENS) || 900,
         aiRetryAttempts: Number(process.env.AI_RETRY_ATTEMPTS) || 1,
+        aqiApiBaseUrl: (process.env.AQI_API_BASE_URL || "https://api.dharun.dev/v1/air-quality").replace(/\/+$/, ""),
+        openMeteoAqiBaseUrl: (process.env.OPEN_METEO_AQI_BASE_URL || "https://air-quality-api.open-meteo.com/v1/air-quality").replace(/\/+$/, ""),
+        aqiCacheTtlSeconds: Number(process.env.AQI_CACHE_TTL_SECONDS) || 600,
+        aqiStaleTtlSeconds: Number(process.env.AQI_STALE_TTL_SECONDS) || 3600,
       }
     : validateEnv(process.env);
 

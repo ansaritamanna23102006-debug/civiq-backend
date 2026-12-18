@@ -5,7 +5,7 @@ import MapLayer from "../models/MapLayer.js";
 import RankingIndex from "../models/RankingIndex.js";
 import { ApiError } from "../utils/apiResponse.js";
 import { generateUniqueSlug } from "../utils/slugUtils.js";
-import { isSafeHttpUrl } from "../validators/newsValidator.js";
+import { isSafeHttpUrl } from "../validators/commonValidator.js";
 
 function pickFields(src, allowed) {
   const out = {};

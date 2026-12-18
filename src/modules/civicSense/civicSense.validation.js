@@ -3,7 +3,6 @@ import { ApiError } from "../../utils/apiResponse.js";
 export const ALLOWED_CIVIQ_ROUTES = Object.freeze({
   "/": { title: "CIVIQ Home", module: "general" },
   "/dashboard": { title: "India Dashboard", module: "dashboard" },
-  "/explore": { title: "Explore India & Indicators", module: "dashboard" },
   "/constitution": { title: "Constitution & Rights", module: "constitution" },
   "/constitution-book": { title: "Interactive Constitution Book", module: "constitution" },
   "/history": { title: "History of India (1947-2026)", module: "history" },
@@ -19,7 +18,6 @@ export const ALLOWED_CIVIQ_ROUTES = Object.freeze({
   "/india-map": { title: "India Map Explorer", module: "map" },
   "/aqi": { title: "National Air Quality Monitor", module: "environment" },
   "/technology": { title: "Science & Technology", module: "technology" },
-  "/news": { title: "Verified News & Briefings", module: "news" },
   "/knowledge": { title: "Knowledge Hub", module: "knowledge" },
   "/sources": { title: "Verified Data Sources", module: "general" },
   "/faq": { title: "Frequently Asked Questions", module: "faq" },
@@ -45,7 +43,6 @@ const ALLOWED_MODULES = new Set([
   "fact-check",
   "rankings",
   "map",
-  "news",
   "knowledge",
   "ruling-pm",
   "faq",
@@ -54,7 +51,7 @@ const ALLOWED_MODULES = new Set([
 const CONVERSATION_ID_RE = /^[a-zA-Z0-9_-]{8,80}$/;
 const SESSION_ID_RE = /^[a-zA-Z0-9_-]{8,80}$/;
 const ENTITY_ID_RE = /^[a-zA-Z0-9_.: -]{1,100}$/;
-const DYNAMIC_ROUTE_RE = /^\/(?:news|indicators)\/[a-zA-Z0-9_-]{1,120}$/;
+const DYNAMIC_ROUTE_RE = /^\/(?:politics|rankings)\/[a-zA-Z0-9_-]{1,120}$/;
 
 const SECRET_ENV_PATTERNS = [
   /\b(?:process\.env|GROK_API_KEY|GEMINI_API_KEY|JWT_ACCESS_SECRET|MONGODB_URI|printenv)\b/i,

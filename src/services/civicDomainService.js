@@ -2,10 +2,10 @@ import mongoose from "mongoose";
 import DataSource from "../models/DataSource.js";
 import Indicator from "../models/Indicator.js";
 import IndicatorCategory from "../models/IndicatorCategory.js";
-import { NEWS_STATUSES } from "../models/News.js";
+import { NEWS_STATUSES } from "../utils/statusConstants.js";
 import { ApiError } from "../utils/apiResponse.js";
 import { generateUniqueSlug } from "../utils/slugUtils.js";
-import { isSafeHttpUrl } from "../validators/newsValidator.js";
+import { isSafeHttpUrl } from "../validators/commonValidator.js";
 import { getIndicatorDetailBySlug, getIndicatorHistory } from "./indicatorService.js";
 
 const PUBLIC_PROJECTION = "-createdBy -updatedBy -verifiedBy -__v";

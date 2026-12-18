@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { NEWS_STATUSES } from "./News.js";
+import { NEWS_STATUSES } from "../utils/statusConstants.js";
 
 export const ECONOMIC_REPORT_TYPES = Object.freeze([
   "EXPLAINER",

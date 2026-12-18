@@ -6,7 +6,6 @@ import Institution, { INSTITUTION_TYPES } from "../models/Institution.js";
 import KnowledgeArticle from "../models/KnowledgeArticle.js";
 import KnowledgeCategory, { DEFAULT_KNOWLEDGE_CATEGORIES } from "../models/KnowledgeCategory.js";
 import ManifestoPromise from "../models/ManifestoPromise.js";
-import News from "../models/News.js";
 import RankingIndex from "../models/RankingIndex.js";
 import { ApiError } from "../utils/apiResponse.js";
 
@@ -31,7 +30,6 @@ async function resolvePublicArticleRelations(article) {
   const [
     relArticles,
     relIndicators,
-    relNews,
     relPolicies,
     relRankings,
     relPromises,
@@ -44,15 +42,6 @@ async function resolvePublicArticleRelations(article) {
     article.relatedIndicators?.length
       ? Indicator.find({ _id: { $in: article.relatedIndicators }, isActive: true })
           .select("name slug unit dataType value trend reportingYear sourceName sourceUrl")
-          .lean()
-      : [],
-    article.relatedNews?.length
-      ? News.find({
-          _id: { $in: article.relatedNews },
-          status: "PUBLISHED",
-          verificationStatus: "VERIFIED",
-        })
-          .select("title slug summary publishedAt sourceName sourceUrl")
           .lean()
       : [],
     article.relatedPolicies?.length
@@ -89,7 +78,6 @@ async function resolvePublicArticleRelations(article) {
   return {
     relatedArticles: relArticles,
     relatedIndicators: relIndicators,
-    relatedNews: relNews,
     relatedPolicies: relPolicies,
     relatedRankings: relRankings,
     relatedPromises: relPromises,
@@ -244,7 +232,6 @@ export async function getPublicArticleRelated(slug) {
     slug: article.slug,
     relatedArticles: article.relatedArticles,
     relatedIndicators: article.relatedIndicators,
-    relatedNews: article.relatedNews,
     relatedPolicies: article.relatedPolicies,
     relatedRankings: article.relatedRankings,
     relatedPromises: article.relatedPromises,

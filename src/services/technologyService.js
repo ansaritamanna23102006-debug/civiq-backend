@@ -1,4 +1,4 @@
-import { NEWS_STATUSES } from "../models/News.js";
+import { NEWS_STATUSES } from "../utils/statusConstants.js";
 import TechnologyCategory, { DEFAULT_TECHNOLOGY_CATEGORIES } from "../models/TechnologyCategory.js";
 import TechnologyInitiative from "../models/TechnologyInitiative.js";
 import TechnologyOrganization from "../models/TechnologyOrganization.js";

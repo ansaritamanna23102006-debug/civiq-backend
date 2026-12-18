@@ -37,7 +37,6 @@ import {
   getPublicStateDistricts,
   getRegionIndicators,
   getRegionKnowledge,
-  getRegionNews,
   getRegionRankings,
   listPublicMapLayers,
   listPublicRegions,
@@ -181,9 +180,6 @@ export const getRegionIndicatorsCtrl = wrap(async (req, res) =>
 );
 export const getRegionRankingsCtrl = wrap(async (req, res) =>
   sendSuccess(res, await getRegionRankings(req.params.code, req.query), "Region rankings fetched", 200)
-);
-export const getRegionNewsCtrl = wrap(async (req, res) =>
-  sendSuccess(res, await getRegionNews(req.params.code, req.query), "Region news fetched", 200)
 );
 export const getRegionKnowledgeCtrl = wrap(async (req, res) =>
   sendSuccess(res, await getRegionKnowledge(req.params.code, req.query), "Region knowledge fetched", 200)

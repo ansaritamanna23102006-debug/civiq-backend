@@ -4,7 +4,7 @@ import { ECONOMIC_REPORT_TYPES } from "../models/EconomicReport.js";
 import { OBSERVATION_VERIFICATION_STATUSES, PERIOD_TYPES } from "../models/Indicator.js";
 import { TRADE_CATEGORIES, TRADE_TYPES } from "../models/TradeRecord.js";
 import { ApiError } from "../utils/apiResponse.js";
-import { isSafeHttpUrl, validateObjectIdParam, validateSlugParam } from "./newsValidator.js";
+import { isSafeHttpUrl, validateObjectIdParam, validateSlugParam } from "./commonValidator.js";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CURRENCY_RE = /^[A-Z]{3}$/;

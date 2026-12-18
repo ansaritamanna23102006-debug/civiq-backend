@@ -2,7 +2,7 @@ import EconomicReport from "../models/EconomicReport.js";
 import EconomyCategory from "../models/EconomyCategory.js";
 import Indicator from "../models/Indicator.js";
 import IndicatorObservation from "../models/IndicatorObservation.js";
-import { NEWS_STATUSES } from "../models/News.js";
+import { NEWS_STATUSES } from "../utils/statusConstants.js";
 import TradeRecord from "../models/TradeRecord.js";
 import {
   ECONOMY_INDICATOR_CATEGORY_MAP,

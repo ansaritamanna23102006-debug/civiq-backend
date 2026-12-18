@@ -1,0 +1,1983 @@
+[
+  {
+    "state": "Andhra Pradesh",
+    "city": "Amaravati",
+    "lat": 16.5150833,
+    "lng": 80.5181667,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Anantapur",
+    "lat": 14.675886,
+    "lng": 77.593027,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Chittoor",
+    "lat": 13.20488,
+    "lng": 79.097889,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Eluru",
+    "lat": 16.711754,
+    "lng": 81.092095,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Guntur",
+    "lat": 16.316553,
+    "lng": 80.413302,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Kadapa",
+    "lat": 14.465052,
+    "lng": 78.824187,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Kakinada",
+    "lat": 16.962488,
+    "lng": 82.229513,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Kurnool",
+    "lat": 15.83411,
+    "lng": 78.028546,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Machilipatnam",
+    "lat": 16.186555,
+    "lng": 81.13219,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Nellore",
+    "lat": 14.438164,
+    "lng": 79.966814,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Ongole",
+    "lat": 15.499868,
+    "lng": 80.046599,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Rajamahendravaram",
+    "lat": 16.9872867,
+    "lng": 81.7363176,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Srikakulam",
+    "lat": 18.292191,
+    "lng": 83.897173,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Tirumala",
+    "lat": 13.67,
+    "lng": 79.35,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Tirupati",
+    "lat": 13.615387,
+    "lng": 79.40923,
+    "stationCount": 1
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Vijayawada",
+    "lat": 16.536107,
+    "lng": 80.594233,
+    "stationCount": 3
+  },
+  {
+    "state": "Andhra Pradesh",
+    "city": "Visakhapatnam",
+    "lat": 17.72,
+    "lng": 83.3,
+    "stationCount": 4
+  },
+  {
+    "state": "Assam",
+    "city": "Byrnihat",
+    "lat": 26.071318,
+    "lng": 91.87488,
+    "stationCount": 1
+  },
+  {
+    "state": "Assam",
+    "city": "Guwahati",
+    "lat": 26.2028636,
+    "lng": 91.70046436,
+    "stationCount": 4
+  },
+  {
+    "state": "Assam",
+    "city": "Nagaon",
+    "lat": 26.349082,
+    "lng": 92.68449,
+    "stationCount": 1
+  },
+  {
+    "state": "Assam",
+    "city": "Nalbari",
+    "lat": 26.446912,
+    "lng": 91.439057,
+    "stationCount": 1
+  },
+  {
+    "state": "Assam",
+    "city": "Silchar",
+    "lat": 24.82827,
+    "lng": 92.79525,
+    "stationCount": 1
+  },
+  {
+    "state": "Assam",
+    "city": "Sivasagar",
+    "lat": 26.987634,
+    "lng": 94.636574,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Araria",
+    "lat": 26.146529,
+    "lng": 87.454184,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Arrah",
+    "lat": 25.5626095,
+    "lng": 84.663264,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Aurangabad",
+    "lat": 24.75746,
+    "lng": 84.366208,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Banka",
+    "lat": 24.884014,
+    "lng": 86.924091,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Begusarai",
+    "lat": 25.42742023,
+    "lng": 86.13886079,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Bettiah",
+    "lat": 26.80365,
+    "lng": 84.51954,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Bhagalpur",
+    "lat": 25.251013,
+    "lng": 86.989001,
+    "stationCount": 2
+  },
+  {
+    "state": "Bihar",
+    "city": "Bihar Sharif",
+    "lat": 25.204762,
+    "lng": 85.51496,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Buxar",
+    "lat": 25.56752,
+    "lng": 83.966379,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Chhapra",
+    "lat": 25.7808257,
+    "lng": 84.7446768,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Darbhanga",
+    "lat": 26.112777,
+    "lng": 85.902825,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Gaya",
+    "lat": 24.7955,
+    "lng": 84.9994,
+    "stationCount": 3
+  },
+  {
+    "state": "Bihar",
+    "city": "Gopalganj",
+    "lat": 26.4690863,
+    "lng": 84.4480745,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Hajipur",
+    "lat": 25.697189,
+    "lng": 85.2459,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Jamui",
+    "lat": 24.929349,
+    "lng": 86.230977,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Jehanabad",
+    "lat": 25.203095,
+    "lng": 84.990592,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Katihar",
+    "lat": 25.560083,
+    "lng": 87.553265,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Kishanganj",
+    "lat": 26.0881305,
+    "lng": 87.93840336,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Kiul",
+    "lat": 25.149489,
+    "lng": 86.092345,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Madhubani",
+    "lat": 26.336563,
+    "lng": 86.073658,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Manguraha",
+    "lat": 27.308328,
+    "lng": 84.531742,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Motihari",
+    "lat": 26.63086,
+    "lng": 84.90051,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Munger",
+    "lat": 25.376776,
+    "lng": 86.471523,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Muzaffarpur",
+    "lat": 26.11442,
+    "lng": 85.39813,
+    "stationCount": 3
+  },
+  {
+    "state": "Bihar",
+    "city": "Patna",
+    "lat": 25.586562,
+    "lng": 85.043586,
+    "stationCount": 6
+  },
+  {
+    "state": "Bihar",
+    "city": "Purnia",
+    "lat": 25.366336,
+    "lng": 87.117468,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Ramgarh",
+    "lat": 25.3279034,
+    "lng": 83.6062017,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Saharsa",
+    "lat": 25.892357,
+    "lng": 86.590325,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Samastipur",
+    "lat": 25.859655,
+    "lng": 85.77944,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Sasaram",
+    "lat": 24.952822,
+    "lng": 84.002396,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Sheohar",
+    "lat": 26.5092218,
+    "lng": 85.3019818,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Sitamarhi",
+    "lat": 26.568547,
+    "lng": 85.517364,
+    "stationCount": 1
+  },
+  {
+    "state": "Bihar",
+    "city": "Supaul",
+    "lat": 26.139288,
+    "lng": 86.633438,
+    "stationCount": 1
+  },
+  {
+    "state": "Chandigarh",
+    "city": "Chandigarh",
+    "lat": 30.735567,
+    "lng": 76.775714,
+    "stationCount": 3
+  },
+  {
+    "state": "Chhattisgarh",
+    "city": "Bhilai",
+    "lat": 21.194815,
+    "lng": 81.31477,
+    "stationCount": 2
+  },
+  {
+    "state": "Chhattisgarh",
+    "city": "Bilaspur",
+    "lat": 22.08815,
+    "lng": 82.13737,
+    "stationCount": 1
+  },
+  {
+    "state": "Chhattisgarh",
+    "city": "Korba",
+    "lat": 22.368195,
+    "lng": 82.746431,
+    "stationCount": 2
+  },
+  {
+    "state": "Chhattisgarh",
+    "city": "Kunjemura",
+    "lat": 22.12665,
+    "lng": 83.483212,
+    "stationCount": 1
+  },
+  {
+    "state": "Chhattisgarh",
+    "city": "Milupara",
+    "lat": 22.1910172,
+    "lng": 83.5197009,
+    "stationCount": 1
+  },
+  {
+    "state": "Chhattisgarh",
+    "city": "Raipur",
+    "lat": 21.258815,
+    "lng": 81.578979,
+    "stationCount": 4
+  },
+  {
+    "state": "Chhattisgarh",
+    "city": "Tumidih",
+    "lat": 22.06631475,
+    "lng": 83.33820077,
+    "stationCount": 1
+  },
+  {
+    "state": "Delhi",
+    "city": "Delhi",
+    "lat": 28.815329,
+    "lng": 77.15301,
+    "stationCount": 59
+  },
+  {
+    "state": "Gujarat",
+    "city": "Ahmedabad",
+    "lat": 23.107969,
+    "lng": 72.574648,
+    "stationCount": 7
+  },
+  {
+    "state": "Gujarat",
+    "city": "Ankleshwar",
+    "lat": 21.613267,
+    "lng": 73.010555,
+    "stationCount": 1
+  },
+  {
+    "state": "Gujarat",
+    "city": "Bhavnagar",
+    "lat": 21.755417,
+    "lng": 72.139056,
+    "stationCount": 1
+  },
+  {
+    "state": "Gujarat",
+    "city": "Gandhinagar",
+    "lat": 23.163798,
+    "lng": 72.677768,
+    "stationCount": 3
+  },
+  {
+    "state": "Gujarat",
+    "city": "Mehsana",
+    "lat": 23.59315,
+    "lng": 72.372792,
+    "stationCount": 1
+  },
+  {
+    "state": "Gujarat",
+    "city": "Nandesari",
+    "lat": 22.410802,
+    "lng": 73.097923,
+    "stationCount": 1
+  },
+  {
+    "state": "Gujarat",
+    "city": "Rajkot",
+    "lat": 22.248853,
+    "lng": 70.776774,
+    "stationCount": 1
+  },
+  {
+    "state": "Gujarat",
+    "city": "Surat",
+    "lat": 21.217779,
+    "lng": 72.834787,
+    "stationCount": 2
+  },
+  {
+    "state": "Gujarat",
+    "city": "Vadodara",
+    "lat": 22.320153,
+    "lng": 73.216285,
+    "stationCount": 1
+  },
+  {
+    "state": "Gujarat",
+    "city": "Vapi",
+    "lat": 20.362421,
+    "lng": 72.918013,
+    "stationCount": 1
+  },
+  {
+    "state": "Gujarat",
+    "city": "Vatva",
+    "lat": 22.969611,
+    "lng": 72.6435,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Ambala",
+    "lat": 30.379589,
+    "lng": 76.778328,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Bahadurgarh",
+    "lat": 28.6701,
+    "lng": 76.9254,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Ballabgarh",
+    "lat": 28.3419248,
+    "lng": 77.319699,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Bhiwani",
+    "lat": 28.806223,
+    "lng": 76.141105,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Charkhi Dadri",
+    "lat": 28.593883,
+    "lng": 76.270653,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Dharuhera",
+    "lat": 28.2068,
+    "lng": 76.7997,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Faridabad",
+    "lat": 28.39072,
+    "lng": 77.30059,
+    "stationCount": 3
+  },
+  {
+    "state": "Haryana",
+    "city": "Fatehabad",
+    "lat": 29.503664,
+    "lng": 75.467934,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Gurugram",
+    "lat": 28.426243,
+    "lng": 77.160376,
+    "stationCount": 4
+  },
+  {
+    "state": "Haryana",
+    "city": "Hisar",
+    "lat": 29.14056,
+    "lng": 75.744941,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Jind",
+    "lat": 29.307814,
+    "lng": 76.337619,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Karnal",
+    "lat": 29.6953,
+    "lng": 77.0027,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Kurukshetra",
+    "lat": 29.966942,
+    "lng": 76.875879,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Mandikhera",
+    "lat": 27.9002,
+    "lng": 76.9938,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Manesar",
+    "lat": 28.360699,
+    "lng": 76.93609,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Narnaul",
+    "lat": 28.060249,
+    "lng": 76.113115,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Palwal",
+    "lat": 28.1485564,
+    "lng": 77.3320667,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Panchgaon",
+    "lat": 28.3153,
+    "lng": 76.9143,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Panchkula",
+    "lat": 30.7057778,
+    "lng": 76.8531805555555,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Panipat",
+    "lat": 29.432304,
+    "lng": 76.972765,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Rohtak",
+    "lat": 28.52123,
+    "lng": 76.37138,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Sirsa",
+    "lat": 29.5364,
+    "lng": 75.0158,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Sonipat",
+    "lat": 29.0272,
+    "lng": 77.0621,
+    "stationCount": 1
+  },
+  {
+    "state": "Haryana",
+    "city": "Yamuna Nagar",
+    "lat": 30.1480566,
+    "lng": 77.2893471,
+    "stationCount": 1
+  },
+  {
+    "state": "Himachal Pradesh",
+    "city": "Baddi",
+    "lat": 30.943887,
+    "lng": 76.801991,
+    "stationCount": 1
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "city": "Pampore",
+    "lat": 34.031606,
+    "lng": 75.009712,
+    "stationCount": 1
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "city": "Srinagar",
+    "lat": 34.06313,
+    "lng": 74.96017,
+    "stationCount": 1
+  },
+  {
+    "state": "Jharkhand",
+    "city": "Dhanbad",
+    "lat": 23.80569,
+    "lng": 86.44268,
+    "stationCount": 1
+  },
+  {
+    "state": "Jharkhand",
+    "city": "Jorapokhar",
+    "lat": 23.707909,
+    "lng": 86.41467,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Bagalkot",
+    "lat": 16.172806,
+    "lng": 75.659694,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Bengaluru",
+    "lat": 12.9135218,
+    "lng": 77.5950804,
+    "stationCount": 8
+  },
+  {
+    "state": "Karnataka",
+    "city": "Chamarajanagar",
+    "lat": 11.55358,
+    "lng": 76.55521,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Chikkaballapur",
+    "lat": 13.428828,
+    "lng": 77.731418,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Chikkamagaluru",
+    "lat": 13.328028,
+    "lng": 75.797056,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Dharwad",
+    "lat": 15.459706,
+    "lng": 75.008381,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Hassan",
+    "lat": 13.008556,
+    "lng": 76.125258,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Hubballi",
+    "lat": 15.3714823,
+    "lng": 75.1160168,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Kalaburagi",
+    "lat": 17.336318,
+    "lng": 76.847397,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Karwar",
+    "lat": 14.816666,
+    "lng": 74.141003,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Madikeri",
+    "lat": 12.415911,
+    "lng": 75.73505,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Mysuru",
+    "lat": 12.21041,
+    "lng": 76.37376,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Ramanagara",
+    "lat": 12.733409,
+    "lng": 77.298051,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Shivamogga",
+    "lat": 13.94,
+    "lng": 75.555917,
+    "stationCount": 1
+  },
+  {
+    "state": "Karnataka",
+    "city": "Yadgir",
+    "lat": 16.7602,
+    "lng": 77.1428,
+    "stationCount": 1
+  },
+  {
+    "state": "Kerala",
+    "city": "Eloor",
+    "lat": 10.073232,
+    "lng": 76.302765,
+    "stationCount": 1
+  },
+  {
+    "state": "Kerala",
+    "city": "Thiruvananthapuram",
+    "lat": 8.5637,
+    "lng": 76.8865,
+    "stationCount": 2
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Bhopal",
+    "lat": 23.264759,
+    "lng": 77.381568,
+    "stationCount": 3
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Damoh",
+    "lat": 23.81748678,
+    "lng": 79.446246,
+    "stationCount": 1
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Dewas",
+    "lat": 22.9682591,
+    "lng": 76.064118,
+    "stationCount": 1
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Gwalior",
+    "lat": 26.203442,
+    "lng": 78.193251,
+    "stationCount": 3
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Indore",
+    "lat": 22.7289,
+    "lng": 75.8076,
+    "stationCount": 5
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Jabalpur",
+    "lat": 23.163174,
+    "lng": 79.973061,
+    "stationCount": 4
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Katni",
+    "lat": 23.50016,
+    "lng": 80.23284,
+    "stationCount": 1
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Maihar",
+    "lat": 24.2613009,
+    "lng": 80.7231783,
+    "stationCount": 1
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Mandideep",
+    "lat": 23.10844,
+    "lng": 77.511428,
+    "stationCount": 1
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Pithampur",
+    "lat": 22.624758,
+    "lng": 75.675238,
+    "stationCount": 1
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Sagar",
+    "lat": 23.838586,
+    "lng": 78.759431,
+    "stationCount": 2
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Satna",
+    "lat": 24.58434363,
+    "lng": 80.8549414,
+    "stationCount": 1
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Singrauli",
+    "lat": 24.10897,
+    "lng": 82.64558,
+    "stationCount": 1
+  },
+  {
+    "state": "Madhya Pradesh",
+    "city": "Ujjain",
+    "lat": 23.1633321,
+    "lng": 75.800225,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Ahmednagar",
+    "lat": 19.10122,
+    "lng": 74.73339,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Akola",
+    "lat": 20.719516,
+    "lng": 77.000253,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Alibaug",
+    "lat": 18.6497809,
+    "lng": 72.8793921,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Ambernath",
+    "lat": 19.215784,
+    "lng": 73.199781,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Amravati",
+    "lat": 20.9402359,
+    "lng": 77.7895248,
+    "stationCount": 2
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Aurangabad",
+    "lat": 19.87562,
+    "lng": 75.38731,
+    "stationCount": 3
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Badlapur",
+    "lat": 19.16485,
+    "lng": 73.23409,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Beed",
+    "lat": 18.988474,
+    "lng": 75.753873,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Belapur",
+    "lat": 19.0243902,
+    "lng": 73.0406721,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Bhiwandi",
+    "lat": 19.309073,
+    "lng": 73.057223,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Boisar",
+    "lat": 19.786089,
+    "lng": 72.757971,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Chandrapur",
+    "lat": 19.9629,
+    "lng": 79.298714,
+    "stationCount": 2
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Dhule",
+    "lat": 20.918946,
+    "lng": 74.776388,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Dombivli",
+    "lat": 19.2268427,
+    "lng": 73.0788456,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Hingoli",
+    "lat": 19.710842,
+    "lng": 77.151824,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Jalgaon",
+    "lat": 21.001264,
+    "lng": 75.565602,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Jalna",
+    "lat": 19.854616,
+    "lng": 75.905894,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Kalyan",
+    "lat": 19.25292,
+    "lng": 73.142019,
+    "stationCount": 2
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Kolhapur",
+    "lat": 16.6870449,
+    "lng": 74.2505872,
+    "stationCount": 2
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Latur",
+    "lat": 18.39963,
+    "lng": 76.57452,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Mahad",
+    "lat": 18.1023399,
+    "lng": 73.4783687,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Malegaon",
+    "lat": 20.555712,
+    "lng": 74.529236,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Mira-Bhayandar",
+    "lat": 19.316194,
+    "lng": 72.857997,
+    "stationCount": 2
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Mumbai",
+    "lat": 19.053536,
+    "lng": 72.84643,
+    "stationCount": 25
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Nagpur",
+    "lat": 21.121801,
+    "lng": 79.04952,
+    "stationCount": 4
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Nanded",
+    "lat": 19.173852,
+    "lng": 77.296291,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Nashik",
+    "lat": 20.0073285,
+    "lng": 73.7762427,
+    "stationCount": 4
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Navi Mumbai",
+    "lat": 19.090337,
+    "lng": 73.014232,
+    "stationCount": 6
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Parbhani",
+    "lat": 19.265594,
+    "lng": 76.761463,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Pimpri-Chinchwad",
+    "lat": 18.640051,
+    "lng": 73.848956,
+    "stationCount": 7
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Pune",
+    "lat": 18.459883,
+    "lng": 73.852193,
+    "stationCount": 7
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Sangli",
+    "lat": 16.5038,
+    "lng": 74.3623,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Satara",
+    "lat": 17.696651,
+    "lng": 74.003387,
+    "stationCount": 1
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Solapur",
+    "lat": 17.6336264,
+    "lng": 75.9132495,
+    "stationCount": 3
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Thane",
+    "lat": 19.26777,
+    "lng": 72.97182,
+    "stationCount": 2
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Ulhasnagar",
+    "lat": 19.235581,
+    "lng": 73.159121,
+    "stationCount": 2
+  },
+  {
+    "state": "Maharashtra",
+    "city": "Vasai-Virar",
+    "lat": 19.445821,
+    "lng": 72.7988231,
+    "stationCount": 3
+  },
+  {
+    "state": "Meghalaya",
+    "city": "Byrnihat",
+    "lat": 26.079047,
+    "lng": 91.875185,
+    "stationCount": 1
+  },
+  {
+    "state": "Meghalaya",
+    "city": "Shillong",
+    "lat": 25.5803419,
+    "lng": 91.8942571,
+    "stationCount": 2
+  },
+  {
+    "state": "Mizoram",
+    "city": "Aizawl",
+    "lat": 23.7176342,
+    "lng": 92.7192841,
+    "stationCount": 1
+  },
+  {
+    "state": "Nagaland",
+    "city": "Kohima",
+    "lat": 25.6635413,
+    "lng": 94.0989878,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Angul",
+    "lat": 20.832874,
+    "lng": 85.104082,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Balasore",
+    "lat": 21.51161,
+    "lng": 86.89088,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Barbil",
+    "lat": 22.1166054,
+    "lng": 85.3945546,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Baripada",
+    "lat": 21.941841,
+    "lng": 86.728318,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Bhubaneswar",
+    "lat": 20.24079,
+    "lng": 85.836784,
+    "stationCount": 2
+  },
+  {
+    "state": "Odisha",
+    "city": "Bileipada",
+    "lat": 22.06156703,
+    "lng": 85.47409613,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Brajrajnagar",
+    "lat": 21.8004996,
+    "lng": 83.8396977,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Byasanagar",
+    "lat": 20.94185,
+    "lng": 86.1151,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Keonjhar",
+    "lat": 21.6439,
+    "lng": 85.599355,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Nayagarh",
+    "lat": 21.847279,
+    "lng": 85.416905,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Paradeep",
+    "lat": 20.258828,
+    "lng": 86.665185,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Rairangpur",
+    "lat": 22.265816,
+    "lng": 86.174829,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Rourkela",
+    "lat": 22.18972222,
+    "lng": 84.86277778,
+    "stationCount": 3
+  },
+  {
+    "state": "Odisha",
+    "city": "Suakati",
+    "lat": 21.606865,
+    "lng": 85.510538,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Talcher",
+    "lat": 20.9360711,
+    "lng": 85.1707021,
+    "stationCount": 1
+  },
+  {
+    "state": "Odisha",
+    "city": "Tensa",
+    "lat": 21.869985,
+    "lng": 85.167016,
+    "stationCount": 1
+  },
+  {
+    "state": "Puducherry",
+    "city": "Puducherry",
+    "lat": 11.9309,
+    "lng": 79.8027,
+    "stationCount": 1
+  },
+  {
+    "state": "Punjab",
+    "city": "Amritsar",
+    "lat": 31.62,
+    "lng": 74.876512,
+    "stationCount": 1
+  },
+  {
+    "state": "Punjab",
+    "city": "Jalandhar",
+    "lat": 31.321907,
+    "lng": 75.578914,
+    "stationCount": 1
+  },
+  {
+    "state": "Punjab",
+    "city": "Khanna",
+    "lat": 30.736056,
+    "lng": 76.209694,
+    "stationCount": 1
+  },
+  {
+    "state": "Punjab",
+    "city": "Ludhiana",
+    "lat": 30.9028,
+    "lng": 75.8086,
+    "stationCount": 1
+  },
+  {
+    "state": "Punjab",
+    "city": "Mandi Gobindgarh",
+    "lat": 30.649961,
+    "lng": 76.331442,
+    "stationCount": 1
+  },
+  {
+    "state": "Punjab",
+    "city": "Patiala",
+    "lat": 30.349388,
+    "lng": 76.366642,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Ajmer",
+    "lat": 26.470859,
+    "lng": 74.646594,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Alwar",
+    "lat": 27.554793,
+    "lng": 76.611536,
+    "stationCount": 2
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Banswara",
+    "lat": 23.55519,
+    "lng": 74.44001,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Baran",
+    "lat": 25.106006,
+    "lng": 76.469948,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Barmer",
+    "lat": 25.747299,
+    "lng": 71.393989,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Bharatpur",
+    "lat": 27.215415,
+    "lng": 77.50873,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Bhilwara",
+    "lat": 25.339605,
+    "lng": 74.618883,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Bhiwadi",
+    "lat": 28.194909,
+    "lng": 76.862296,
+    "stationCount": 2
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Bikaner",
+    "lat": 28.018792,
+    "lng": 73.292658,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Bundi",
+    "lat": 25.435774,
+    "lng": 75.644272,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Churu",
+    "lat": 28.296139,
+    "lng": 74.961696,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Dausa",
+    "lat": 26.895552,
+    "lng": 76.334753,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Deeg",
+    "lat": 27.46701,
+    "lng": 77.30081,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Dholpur",
+    "lat": 26.699557,
+    "lng": 77.898881,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Dungarpur",
+    "lat": 23.837789,
+    "lng": 73.714926,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Hanumangarh",
+    "lat": 29.61075,
+    "lng": 74.283608,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Jaipur",
+    "lat": 26.902909,
+    "lng": 75.836858,
+    "stationCount": 5
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Jaisalmer",
+    "lat": 26.912329,
+    "lng": 70.909168,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Jalore",
+    "lat": 25.344694,
+    "lng": 72.626208,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Jhalawar",
+    "lat": 24.588397,
+    "lng": 76.172782,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Jhunjhunu",
+    "lat": 28.108988,
+    "lng": 75.386577,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Jodhpur",
+    "lat": 26.268249,
+    "lng": 73.0193853,
+    "stationCount": 5
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Karauli",
+    "lat": 26.506177,
+    "lng": 77.025989,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Khairthal",
+    "lat": 27.8015617,
+    "lng": 76.6365217,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Kota",
+    "lat": 25.16409,
+    "lng": 75.858137,
+    "stationCount": 2
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Kotputli",
+    "lat": 27.701529,
+    "lng": 76.20681,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Nagaur",
+    "lat": 27.213494,
+    "lng": 73.734444,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Neemrana",
+    "lat": 27.980991,
+    "lng": 76.398084,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Pali",
+    "lat": 25.771061,
+    "lng": 73.340227,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Pratapgarh",
+    "lat": 24.041198,
+    "lng": 74.780702,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Rajsamand",
+    "lat": 25.03636,
+    "lng": 73.883502,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Sawai Madhopur",
+    "lat": 26.031443,
+    "lng": 76.359327,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Sikar",
+    "lat": 27.608912,
+    "lng": 75.153302,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Sirohi",
+    "lat": 24.885261,
+    "lng": 72.857549,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Sri Ganganagar",
+    "lat": 29.931624,
+    "lng": 73.864511,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Tonk",
+    "lat": 26.159933,
+    "lng": 75.780517,
+    "stationCount": 1
+  },
+  {
+    "state": "Rajasthan",
+    "city": "Udaipur",
+    "lat": 24.5886166,
+    "lng": 73.6321397,
+    "stationCount": 1
+  },
+  {
+    "state": "Sikkim",
+    "city": "Gangtok",
+    "lat": 27.33853,
+    "lng": 88.614099,
+    "stationCount": 1
+  },
+  {
+    "state": "Tamil Nadu",
+    "city": "Chennai",
+    "lat": 13.0664,
+    "lng": 80.2112,
+    "stationCount": 7
+  },
+  {
+    "state": "Tamil Nadu",
+    "city": "Coimbatore",
+    "lat": 10.942451,
+    "lng": 76.978996,
+    "stationCount": 1
+  },
+  {
+    "state": "Tamil Nadu",
+    "city": "Gummidipoondi",
+    "lat": 13.4127,
+    "lng": 80.1081,
+    "stationCount": 1
+  },
+  {
+    "state": "Tamil Nadu",
+    "city": "Perundurai",
+    "lat": 11.258242,
+    "lng": 77.552761,
+    "stationCount": 1
+  },
+  {
+    "state": "Tamil Nadu",
+    "city": "Thoothukudi",
+    "lat": 8.816428,
+    "lng": 78.099039,
+    "stationCount": 1
+  },
+  {
+    "state": "Telangana",
+    "city": "Hyderabad",
+    "lat": 17.518,
+    "lng": 78.383,
+    "stationCount": 14
+  },
+  {
+    "state": "Tripura",
+    "city": "Agartala",
+    "lat": 23.8175497,
+    "lng": 91.2726974,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Agra",
+    "lat": 27.23711,
+    "lng": 78.01936,
+    "stationCount": 6
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Anpara",
+    "lat": 24.206626,
+    "lng": 82.775274,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Baghpat",
+    "lat": 28.964949,
+    "lng": 77.278761,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Baraut",
+    "lat": 29.09956,
+    "lng": 77.26235,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Bareilly",
+    "lat": 28.359581,
+    "lng": 79.414455,
+    "stationCount": 2
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Bulandshahr",
+    "lat": 28.406963,
+    "lng": 77.849831,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Fatehpur Sikri",
+    "lat": 27.097694,
+    "lng": 77.671335,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Firozabad",
+    "lat": 27.168897,
+    "lng": 78.37696,
+    "stationCount": 2
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Gajraula",
+    "lat": 28.829109,
+    "lng": 78.248796,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Ghaziabad",
+    "lat": 28.684514,
+    "lng": 77.536291,
+    "stationCount": 8
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Gorakhpur",
+    "lat": 26.730136,
+    "lng": 83.433859,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Greater Noida",
+    "lat": 28.303897,
+    "lng": 77.562774,
+    "stationCount": 7
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Hapur",
+    "lat": 28.725645,
+    "lng": 77.749675,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Jhansi",
+    "lat": 25.4547,
+    "lng": 78.6039,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Kanpur",
+    "lat": 26.428282,
+    "lng": 80.327067,
+    "stationCount": 3
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Khora",
+    "lat": 28.61119,
+    "lng": 77.34206,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Khurja",
+    "lat": 28.2348927,
+    "lng": 77.8683002,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Lucknow",
+    "lat": 26.766433,
+    "lng": 80.927299,
+    "stationCount": 6
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Mathura",
+    "lat": 27.410954,
+    "lng": 77.550619,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Meerut",
+    "lat": 28.999264,
+    "lng": 77.7590354,
+    "stationCount": 5
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Modinagar",
+    "lat": 28.798171,
+    "lng": 77.540243,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Moradabad",
+    "lat": 28.83526,
+    "lng": 78.7446,
+    "stationCount": 6
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Muzaffarnagar",
+    "lat": 29.468867,
+    "lng": 77.668417,
+    "stationCount": 2
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Noida",
+    "lat": 28.5898,
+    "lng": 77.3101,
+    "stationCount": 8
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Prayagraj",
+    "lat": 25.425602,
+    "lng": 81.917152,
+    "stationCount": 3
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Raebareli",
+    "lat": 26.219512,
+    "lng": 81.237648,
+    "stationCount": 2
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Varanasi",
+    "lat": 25.3505986,
+    "lng": 82.9083074,
+    "stationCount": 4
+  },
+  {
+    "state": "Uttar Pradesh",
+    "city": "Vrindavan",
+    "lat": 27.57194,
+    "lng": 77.62346,
+    "stationCount": 2
+  },
+  {
+    "state": "Uttarakhand",
+    "city": "Dehradun",
+    "lat": 30.269444,
+    "lng": 78.044167,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttarakhand",
+    "city": "Kashipur",
+    "lat": 29.2124114,
+    "lng": 78.9611753,
+    "stationCount": 1
+  },
+  {
+    "state": "Uttarakhand",
+    "city": "Rishikesh",
+    "lat": 30.075911,
+    "lng": 78.2859547,
+    "stationCount": 1
+  },
+  {
+    "state": "West Bengal",
+    "city": "Asansol",
+    "lat": 23.685297,
+    "lng": 86.945968,
+    "stationCount": 4
+  },
+  {
+    "state": "West Bengal",
+    "city": "Barrackpore",
+    "lat": 22.7605581,
+    "lng": 88.3617589,
+    "stationCount": 1
+  },
+  {
+    "state": "West Bengal",
+    "city": "Durgapur",
+    "lat": 23.567923,
+    "lng": 87.306843,
+    "stationCount": 3
+  },
+  {
+    "state": "West Bengal",
+    "city": "Haldia",
+    "lat": 22.06047,
+    "lng": 88.109737,
+    "stationCount": 1
+  },
+  {
+    "state": "West Bengal",
+    "city": "Howrah",
+    "lat": 22.629801,
+    "lng": 88.352017,
+    "stationCount": 5
+  },
+  {
+    "state": "West Bengal",
+    "city": "Kolkata",
+    "lat": 22.5367507,
+    "lng": 88.3638022,
+    "stationCount": 7
+  },
+  {
+    "state": "West Bengal",
+    "city": "Siliguri",
+    "lat": 26.6879226,
+    "lng": 88.4152495,
+    "stationCount": 1
+  }
+]

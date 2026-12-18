@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { OBSERVATION_VERIFICATION_STATUSES } from "../models/Indicator.js";
-import { NEWS_STATUSES } from "../models/News.js";
+import { NEWS_STATUSES } from "./statusConstants.js";
 
 const additionalSourceSchema = new mongoose.Schema(
   {

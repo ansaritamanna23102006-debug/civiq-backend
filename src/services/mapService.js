@@ -4,7 +4,6 @@ import IndicatorCategory from "../models/IndicatorCategory.js";
 import IndicatorObservation from "../models/IndicatorObservation.js";
 import KnowledgeArticle from "../models/KnowledgeArticle.js";
 import MapLayer from "../models/MapLayer.js";
-import News from "../models/News.js";
 import RankingCategory from "../models/RankingCategory.js";
 import RankingEntry from "../models/RankingEntry.js";
 import RankingIndex from "../models/RankingIndex.js";
@@ -381,37 +380,6 @@ export async function getRegionRankings(code, query = {}) {
     region: { name: region.name, code: region.code, regionType: region.regionType },
     dataAvailable: rankings.length > 0,
     rankings,
-  };
-}
-
-export async function getRegionNews(code, query = {}) {
-  const region = await resolveActiveVerifiedRegion(code);
-  const { page, limit, skip } = buildPagination(query, 10);
-  const filter = { status: "PUBLISHED", verificationStatus: "VERIFIED" };
-  if (region.regionType === "COUNTRY") {
-    filter.region = "India";
-  } else {
-    const patterns = [region.name, region.stateCode || region.code]
-      .filter(Boolean)
-      .map((s) => new RegExp(`^${escapeRegex(s)}$`, "i"));
-    filter.state = { $in: patterns };
-  }
-
-  const [articles, total] = await Promise.all([
-    News.find(filter)
-      .select("title slug summary region state publishedAt sourceName sourceUrl")
-      .sort({ publishedAt: -1 })
-      .skip(skip)
-      .limit(limit)
-      .lean(),
-    News.countDocuments(filter),
-  ]);
-
-  return {
-    region: { name: region.name, code: region.code, regionType: region.regionType },
-    news: articles,
-    dataAvailable: total > 0,
-    pagination: { page, limit, total, totalPages: total === 0 ? 0 : Math.ceil(total / limit) },
   };
 }
 

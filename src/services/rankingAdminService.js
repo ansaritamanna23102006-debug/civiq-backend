@@ -10,7 +10,7 @@ import RankingMethodology from "../models/RankingMethodology.js";
 import { ApiError } from "../utils/apiResponse.js";
 import { roundMetric } from "../utils/indicatorCalculations.js";
 import { generateUniqueSlug, slugify } from "../utils/slugUtils.js";
-import { isSafeHttpUrl } from "../validators/newsValidator.js";
+import { isSafeHttpUrl } from "../validators/commonValidator.js";
 
 function pickFields(source, allowed) {
   const out = {};

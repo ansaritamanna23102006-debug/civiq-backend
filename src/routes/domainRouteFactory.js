@@ -6,7 +6,7 @@ import {
 import authMiddleware from "../middlewares/authMiddleware.js";
 import roleMiddleware from "../middlewares/roleMiddleware.js";
 import { USER_ROLES } from "../models/User.js";
-import { validateObjectIdParam, validateSlugParam } from "../validators/newsValidator.js";
+import { validateObjectIdParam, validateSlugParam } from "../validators/commonValidator.js";
 
 export function buildDomainPublicRouter(service, validators, label, { hasInstitutions = true } = {}) {
   const router = Router();

@@ -7,12 +7,11 @@ import Institution from "../models/Institution.js";
 import KnowledgeArticle from "../models/KnowledgeArticle.js";
 import KnowledgeCategory from "../models/KnowledgeCategory.js";
 import ManifestoPromise from "../models/ManifestoPromise.js";
-import News from "../models/News.js";
 import PoliticianProfile from "../models/PoliticianProfile.js";
 import RankingIndex from "../models/RankingIndex.js";
 import { ApiError } from "../utils/apiResponse.js";
 import { generateUniqueSlug } from "../utils/slugUtils.js";
-import { isSafeHttpUrl } from "../validators/newsValidator.js";
+import { isSafeHttpUrl } from "../validators/commonValidator.js";
 
 function pickFields(src, allowed) {
   const out = {};
@@ -195,7 +194,6 @@ const ARTICLE_FIELDS = [
   "dataSources",
   "relatedArticles",
   "relatedIndicators",
-  "relatedNews",
   "relatedPolicies",
   "relatedRankings",
   "relatedPromises",
@@ -220,7 +218,6 @@ async function assertArticleReferencesValid(payload, selfId = null) {
     assertIdsExist(DataSource, payload.dataSources, "DataSource"),
     assertIdsExist(KnowledgeArticle, payload.relatedArticles, "KnowledgeArticle"),
     assertIdsExist(Indicator, payload.relatedIndicators, "Indicator"),
-    assertIdsExist(News, payload.relatedNews, "News"),
     assertIdsExist(GovernmentPolicy, payload.relatedPolicies, "GovernmentPolicy"),
     assertIdsExist(RankingIndex, payload.relatedRankings, "RankingIndex"),
     assertIdsExist(ManifestoPromise, payload.relatedPromises, "ManifestoPromise"),
@@ -260,7 +257,6 @@ export async function createKnowledgeArticle(payload, adminUserId) {
     dataSources: dedupeIds(safe.dataSources),
     relatedArticles: dedupeIds(safe.relatedArticles),
     relatedIndicators: dedupeIds(safe.relatedIndicators),
-    relatedNews: dedupeIds(safe.relatedNews),
     relatedPolicies: dedupeIds(safe.relatedPolicies),
     relatedRankings: dedupeIds(safe.relatedRankings),
     relatedPromises: dedupeIds(safe.relatedPromises),
@@ -285,7 +281,6 @@ export async function updateKnowledgeArticle(id, payload, adminUserId) {
     "dataSources",
     "relatedArticles",
     "relatedIndicators",
-    "relatedNews",
     "relatedPolicies",
     "relatedRankings",
     "relatedPromises",

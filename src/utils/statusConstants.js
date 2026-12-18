@@ -1,0 +1,12 @@
+export const NEWS_STATUSES = Object.freeze({
+  DRAFT: "DRAFT",
+  PUBLISHED: "PUBLISHED",
+  ARCHIVED: "ARCHIVED",
+});
+
+export const VERIFICATION_STATUSES = Object.freeze({
+  UNVERIFIED: "UNVERIFIED",
+  PENDING: "PENDING",
+  VERIFIED: "VERIFIED",
+  DISPUTED: "DISPUTED",
+});

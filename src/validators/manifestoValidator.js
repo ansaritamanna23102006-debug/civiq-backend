@@ -8,7 +8,7 @@ import {
 } from "../models/ManifestoPromise.js";
 import { EVIDENCE_DIRECTIONS, EVIDENCE_TYPES } from "../models/PromiseEvidence.js";
 import { ApiError } from "../utils/apiResponse.js";
-import { isSafeHttpUrl, validateObjectIdParam, validateSlugParam } from "./newsValidator.js";
+import { isSafeHttpUrl, validateObjectIdParam, validateSlugParam } from "./commonValidator.js";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ALLOWED_SORT_ORDER = new Set(["asc", "desc"]);
