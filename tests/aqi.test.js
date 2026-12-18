@@ -323,6 +323,12 @@ describe("CIVIQ Nationwide AQI — Location Catalogue, Caching, Service & HTTP",
     assert.equal(ovRes.status, 200);
     assert.equal(ovRes.body.data.coveredStatesAndUts, 5);
     assert.equal(ovRes.body.data.highestAqiCities[0].city, "Delhi");
+    const byCode = Object.fromEntries(ovRes.body.data.stateAverages.map((st) => [st.code, st]));
+    assert.equal(byCode.DL.aqi, 312);
+    assert.equal(byCode.DL.category, "Very Poor");
+    assert.equal(byCode.KA.aqi, 68);
+    assert.equal(byCode.BR.aqi, 210);
+    assert.equal(byCode.ML, undefined); // no numeric reading: left uncoloured, never 0
 
     const auditRes = await request(app).get("/api/v1/aqi/audit");
     assert.equal(auditRes.status, 200);

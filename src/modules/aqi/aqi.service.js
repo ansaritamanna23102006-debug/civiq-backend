@@ -819,6 +819,19 @@ export async function getNationalAqiOverview({
       const lowestAqiCities = [...citySummaries].sort((a, b) => a.aqi - b.aqi).slice(0, 6);
       const coveredStates = new Set(normalized.map((s) => s.state).filter(Boolean));
 
+      // State colour for the map: mean of its reporting cities' averages (CPCB feed spells states as "Tamil_Nadu")
+      const stateGroups = new Map();
+      for (const c of citySummaries) {
+        const meta = resolveStateMeta(String(c.state || "").replace(/_/g, " "));
+        if (!meta) continue;
+        if (!stateGroups.has(meta.code)) stateGroups.set(meta.code, { code: meta.code, state: meta.name, values: [] });
+        stateGroups.get(meta.code).values.push(c.aqi);
+      }
+      const stateAverages = [...stateGroups.values()].map((g) => {
+        const aqi = Math.round(g.values.reduce((sum, v) => sum + v, 0) / g.values.length);
+        return { code: g.code, state: g.state, aqi, category: classifyCpcbAqi(aqi).category, reportingCities: g.values.length };
+      });
+
       const payload = {
         freshness: "LIVE",
         isStale: false,
@@ -831,6 +844,7 @@ export async function getNationalAqiOverview({
         poorOrSevereCitiesCount: citySummaries.filter((c) => c.aqi > 200).length,
         highestAqiCities: poorOrWorse,
         lowestObservedAqiCities: lowestAqiCities,
+        stateAverages,
         source: {
           name: meta?.source?.name || "Real time Air Quality Index from various locations (CPCB / data.gov.in)",
           url: meta?.source?.url || "https://www.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
