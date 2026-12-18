@@ -3,6 +3,7 @@ import {
   getCategories,
   getHighlights,
   getLiveMacro,
+  getMacro,
   getOverview,
   getRecentUpdates,
   getStates,
@@ -19,6 +20,7 @@ router.get("/trends", getTrends);
 router.get("/categories", getCategories);
 router.get("/recent-updates", getRecentUpdates);
 router.get("/states", getStates);
+router.get("/macro", getMacro);
 router.get("/live-macro", getLiveMacro);
 
 export default router;

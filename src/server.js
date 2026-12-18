@@ -48,17 +48,35 @@ process.on("uncaughtException", (err) => {
   shutdown("uncaughtException", 1);
 });
 
+async function connectWithRetry(mongoUri) {
+  let attempt = 0;
+  while (!isShuttingDown) {
+    attempt += 1;
+    try {
+      await connectDB(mongoUri);
+      return;
+    } catch (err) {
+      logger.error("MongoDB connection attempt failed; retrying", {
+        attempt,
+        message: err.message,
+      });
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+    }
+  }
+}
+
 async function startServer() {
   const validatedEnv = validateEnv(process.env);
-  await connectDB(validatedEnv.mongoUri);
 
-  server = app.listen(validatedEnv.port, () => {
+  server = app.listen(validatedEnv.port, "0.0.0.0", () => {
     logger.info("CIVIQ backend server started", {
       port: validatedEnv.port,
       environment: validatedEnv.nodeEnv,
       apiPrefix: validatedEnv.apiPrefix,
     });
   });
+
+  await connectWithRetry(validatedEnv.mongoUri);
 }
 
 startServer().catch((err) => {

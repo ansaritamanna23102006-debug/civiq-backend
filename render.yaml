@@ -3,7 +3,6 @@ services:
     name: civiq-backend
     runtime: node
     plan: starter
-    rootDir: backend
     buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /api/v1/health/ready
