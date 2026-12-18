@@ -54,6 +54,20 @@ const userSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+    preferredLanguage: {
+      type: String,
+      trim: true,
+      maxlength: 16,
+      default: "en",
+    },
+    constitutionBookmark: {
+      entryId: { type: String, trim: true, default: "" },
+      articleNumber: { type: String, trim: true, default: "" },
+      title: { type: String, trim: true, default: "" },
+      pageNumber: { type: Number, default: 1 },
+      totalPages: { type: Number, default: 0 },
+      savedAt: { type: Date, default: null },
+    },
   },
   {
     timestamps: true,
@@ -86,6 +100,18 @@ userSchema.methods.toSafeProfile = function toSafeProfile() {
     isEmailVerified: this.isEmailVerified,
     lastLoginAt: this.lastLoginAt,
     passwordChangedAt: this.passwordChangedAt,
+    preferredLanguage: this.preferredLanguage || "en",
+    constitutionBookmark:
+      this.constitutionBookmark?.entryId
+        ? {
+            entryId: this.constitutionBookmark.entryId,
+            articleNumber: this.constitutionBookmark.articleNumber,
+            title: this.constitutionBookmark.title,
+            pageNumber: this.constitutionBookmark.pageNumber,
+            totalPages: this.constitutionBookmark.totalPages,
+            savedAt: this.constitutionBookmark.savedAt,
+          }
+        : null,
     createdAt: this.createdAt,
     updatedAt: this.updatedAt,
   };

@@ -15,6 +15,10 @@ import {
   listMapStatesCtrl,
 } from "../controllers/knowledgeController.js";
 import {
+  getVerifiedMapStateDetailCtrl,
+  listVerifiedMapStatesCtrl,
+} from "../controllers/verifiedMapController.js";
+import {
   validateKnowledgeQuery,
   validateRegionCodeParam,
   validateSlugParam,
@@ -24,6 +28,8 @@ import {
 const router = Router();
 
 router.get("/overview", getMapOverviewCtrl);
+router.get("/verified", listVerifiedMapStatesCtrl);
+router.get("/verified/:stateCode", getVerifiedMapStateDetailCtrl);
 router.get("/layers", validateKnowledgeQuery, listMapLayersCtrl);
 router.get("/layers/:slug", validateSlugParam, getMapLayerDetailCtrl);
 router.get("/regions", validateKnowledgeQuery, listMapRegionsCtrl);

@@ -8,6 +8,7 @@ import {
   getDashboardTrends,
   getRecentVerifiedUpdates,
 } from "../services/dashboardService.js";
+import { getLiveMacroIndicators } from "../services/liveMacroService.js";
 import { sendSuccess } from "../utils/apiResponse.js";
 
 export async function getOverview(_req, res, next) {
@@ -73,10 +74,10 @@ export async function getStates(_req, res, next) {
   }
 }
 
-export async function getMacro(_req, res, next) {
+export async function getLiveMacro(_req, res, next) {
   try {
-    const macro = await getIndiaMacro();
-    return sendSuccess(res, macro, "India macro indicators fetched successfully", 200);
+    const liveMacro = await getLiveMacroIndicators();
+    return sendSuccess(res, liveMacro, "Live India macroeconomic indicators fetched", 200);
   } catch (err) {
     return next(err);
   }

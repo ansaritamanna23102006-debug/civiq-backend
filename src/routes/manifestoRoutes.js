@@ -3,8 +3,10 @@ import {
   compareManifestosCtrl,
   getManifestoCategoriesCtrl,
   getManifestoDetail,
+  getManifestoLibraryDetailCtrl,
   getManifestoPromisesCtrl,
   getManifestoSummaryCtrl,
+  listManifestoLibraryCtrl,
   listManifestos,
 } from "../controllers/manifestoController.js";
 import {
@@ -16,6 +18,8 @@ import {
 const router = Router();
 
 router.get("/", validateManifestoQuery, listManifestos);
+router.get("/library", listManifestoLibraryCtrl);
+router.get("/library/:slug", validateSlugParam, getManifestoLibraryDetailCtrl);
 // /compare must stay before /:slug so it is never interpreted as a manifesto slug
 router.get("/compare", validateCompareQuery, compareManifestosCtrl);
 router.get("/:slug", validateSlugParam, getManifestoDetail);

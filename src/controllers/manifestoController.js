@@ -11,6 +11,10 @@ import {
   listPublicManifestos,
   listPublicPromises,
 } from "../services/manifestoService.js";
+import {
+  getManifestoLibraryBySlug,
+  listManifestoLibrary,
+} from "../services/manifestoLibraryService.js";
 import { sendSuccess } from "../utils/apiResponse.js";
 
 const wrap = (fn) => async (req, res, next) => {
@@ -23,6 +27,14 @@ const wrap = (fn) => async (req, res, next) => {
 
 export const listManifestos = wrap(async (req, res) =>
   sendSuccess(res, await listPublicManifestos(req.query), "Manifestos fetched successfully", 200)
+);
+
+export const listManifestoLibraryCtrl = wrap(async (req, res) =>
+  sendSuccess(res, await listManifestoLibrary(req.query), "Manifesto PDF library fetched from MongoDB", 200)
+);
+
+export const getManifestoLibraryDetailCtrl = wrap(async (req, res) =>
+  sendSuccess(res, await getManifestoLibraryBySlug(req.params.slug), "Manifesto PDF document fetched from MongoDB", 200)
 );
 
 export const compareManifestosCtrl = wrap(async (req, res) =>

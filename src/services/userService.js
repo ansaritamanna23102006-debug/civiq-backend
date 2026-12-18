@@ -43,3 +43,36 @@ export async function changeUserPassword(userId, { currentPassword, newPassword 
 
   return { passwordUpdated: true };
 }
+
+export async function updateConstitutionBookmark(
+  userId,
+  { entryId, articleNumber = "", title = "", pageNumber = 1, totalPages = 0 }
+) {
+  const user = await User.findById(userId);
+  if (!user) {
+    throw new ApiError(404, "User not found");
+  }
+
+  if (!entryId) {
+    user.constitutionBookmark = {
+      entryId: "",
+      articleNumber: "",
+      title: "",
+      pageNumber: 1,
+      totalPages: 0,
+      savedAt: null,
+    };
+  } else {
+    user.constitutionBookmark = {
+      entryId: String(entryId).trim().slice(0, 120),
+      articleNumber: String(articleNumber || "").trim().slice(0, 80),
+      title: String(title || "").trim().slice(0, 220),
+      pageNumber: Math.max(1, Number.parseInt(pageNumber, 10) || 1),
+      totalPages: Math.max(0, Number.parseInt(totalPages, 10) || 0),
+      savedAt: new Date(),
+    };
+  }
+
+  await user.save();
+  return user.toSafeProfile();
+}
