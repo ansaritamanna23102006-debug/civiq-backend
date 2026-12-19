@@ -145,7 +145,7 @@ const CIVIQ_DIRECTORY = [
   },
   {
     route: "/knowledge",
-    title: "CIVIQ Knowledge Hub",
+    title: "Perspective Prism Knowledge Hub",
     module: "knowledge",
     keywords: ["knowledge", "glossary", "explainer", "institutions", "civics guide"],
     description: "Study structured civic explainers, government institutions, and terminology.",
@@ -155,14 +155,14 @@ const CIVIQ_DIRECTORY = [
     title: "Verified Data Sources",
     module: "general",
     keywords: ["sources", "data sources", "methodology", "attribution"],
-    description: "Inspect the primary official and institutional sources powering CIVIQ datasets.",
+    description: "Inspect the primary official and institutional sources powering Perspective Prism datasets.",
   },
   {
     route: "/faq",
     title: "Frequently Asked Questions",
     module: "faq",
     keywords: ["faq", "help", "how civiq works", "neutrality"],
-    description: "Read answers on CIVIQ's neutrality policy, verification standards, and data limitations.",
+    description: "Read answers on Perspective Prism's neutrality policy, verification standards, and data limitations.",
   },
 ];
 
@@ -174,28 +174,28 @@ const CONTEXT_SUGGESTIONS = {
   ],
   politics: [
     "What is the difference between Lok Sabha and Rajya Sabha?",
-    "How can citizens inspect 2024 MP affidavits and MPLADS works on CIVIQ?",
+    "How can citizens inspect 2024 MP affidavits and MPLADS works on Perspective Prism?",
     "What do declared criminal cases in MyNeta affidavits mean legally?",
   ],
   manifesto: [
-    "How does CIVIQ track and verify manifesto promises objectively?",
+    "How does Perspective Prism track and verify manifesto promises objectively?",
     "What evidence statuses are used when auditing a promise?",
     "Compare public manifesto tracking without political bias.",
   ],
   "fact-check": [
-    "How does CIVIQ evaluate whether a civic claim is verified or misleading?",
-    "Show the latest verified fact-checks on CIVIQ.",
+    "How does Perspective Prism evaluate whether a civic claim is verified or misleading?",
+    "Show the latest verified fact-checks on Perspective Prism.",
     "Why is primary source attribution required in fact-checks?",
   ],
   rankings: [
-    "Where does India stand in global rankings currently verified on CIVIQ?",
+    "Where does India stand in global rankings currently verified on Perspective Prism?",
     "How should state-to-state rankings be interpreted with methodology notes?",
     "Compare ranking data limitations vs raw economic indicators.",
   ],
   dashboard: [
-    "Summarize the latest verified national indicators on CIVIQ's dashboard.",
+    "Summarize the latest verified national indicators on Perspective Prism's dashboard.",
     "What is the difference between nominal GDP and PPP GDP?",
-    "Which CIVIQ sectors currently have live vs archived indicator data?",
+    "Which Perspective Prism sectors currently have live vs archived indicator data?",
   ],
   history: [
     "Summarize key constitutional milestones between 1947 and 1950.",
@@ -203,24 +203,24 @@ const CONTEXT_SUGGESTIONS = {
     "Highlight major post-independence scientific milestones.",
   ],
   map: [
-    "Which states and Union Territories are covered in CIVIQ's India Map?",
+    "Which states and Union Territories are covered in Perspective Prism's India Map?",
     "How can I compare regional indicators across Indian states?",
-    "What does CIVIQ's Air Quality Monitor track across states?",
+    "What does Perspective Prism's Air Quality Monitor track across states?",
   ],
   environment: [
     "Explain what AQI categories measure and health impacts in India.",
-    "Which environmental indicators are tracked in CIVIQ?",
+    "Which environmental indicators are tracked in Perspective Prism?",
     "How do state air quality observations differ across seasons?",
   ],
   technology: [
-    "What major science and technology initiatives are documented on CIVIQ?",
+    "What major science and technology initiatives are documented on Perspective Prism?",
     "How does India's Digital Public Infrastructure work (UPI, Aadhaar, ONDC)?",
-    "Which Indian space and research institutions appear in CIVIQ?",
+    "Which Indian space and research institutions appear in Perspective Prism?",
   ],
   general: [
-    "Give me a quick guided tour of what I can explore on CIVIQ.",
+    "Give me a quick guided tour of what I can explore on Perspective Prism.",
     "Explain Fundamental Rights in the Indian Constitution clearly.",
-    "What verified indicators and rankings does CIVIQ currently track?",
+    "What verified indicators and rankings does Perspective Prism currently track?",
   ],
 };
 
@@ -289,11 +289,11 @@ export function matchNavigationQuery(message = "") {
   const primary = matched[0];
   const extra = matched.slice(1, 3);
   const lines = [
-    `You can open **${primary.title}** directly on CIVIQ at \`${primary.route}\`.`,
+    `You can open **${primary.title}** directly on Perspective Prism at \`${primary.route}\`.`,
     primary.description,
   ];
   if (extra.length > 0) {
-    lines.push("", "Related CIVIQ sections:", ...extra.map((e) => `- **${e.title}** (\`${e.route}\`): ${e.description}`));
+    lines.push("", "Related Perspective Prism sections:", ...extra.map((e) => `- **${e.title}** (\`${e.route}\`): ${e.description}`));
   }
 
   return {
@@ -303,7 +303,7 @@ export function matchNavigationQuery(message = "") {
       route: m.route,
       module: m.module,
     })),
-    sources: [{ name: "CIVIQ Platform Navigation Directory", type: "PLATFORM_ROUTE" }],
+    sources: [{ name: "Perspective Prism Platform Navigation Directory", type: "PLATFORM_ROUTE" }],
   };
 }
 
@@ -774,8 +774,8 @@ export async function retrieveCiviqContext(message, context) {
       if (events.length > 0) {
         for (const ev of events.slice(0, 4)) {
           verifiedRecordCount += 1;
-          lines.push(`[VERIFIED HISTORY ${ev.year || ""}] ${ev.title}: ${ev.summary || ""} (Source: ${ev.sourceName || "CIVIQ History"})`);
-          if (ev.sourceName) addSource(ev.sourceName, ev.sourceUrl, "CIVIQ History");
+          lines.push(`[VERIFIED HISTORY ${ev.year || ""}] ${ev.title}: ${ev.summary || ""} (Source: ${ev.sourceName || "Perspective Prism History"})`);
+          if (ev.sourceName) addSource(ev.sourceName, ev.sourceUrl, "Perspective Prism History");
         }
       } else {
         unavailableNotes.push("No matching historical database entries returned for this specific query.");
@@ -798,7 +798,7 @@ export async function retrieveCiviqContext(message, context) {
         seenInd.add(ind.slug);
         verifiedRecordCount += 1;
         lines.push(
-          `[VERIFIED INDICATOR] ${ind.name}: ${ind.value ?? "N/A"} ${ind.unit || ""} (${ind.reportingYear || "year unspecified"}, type: ${ind.dataType || "OFFICIAL"}, source: ${ind.sourceName || "CIVIQ Verified"})`
+          `[VERIFIED INDICATOR] ${ind.name}: ${ind.value ?? "N/A"} ${ind.unit || ""} (${ind.reportingYear || "year unspecified"}, type: ${ind.dataType || "OFFICIAL"}, source: ${ind.sourceName || "Perspective Prism Verified"})`
         );
         if (ind.sourceName) addSource(ind.sourceName, ind.sourceUrl, `Reporting year: ${ind.reportingYear || "N/A"}`);
       }

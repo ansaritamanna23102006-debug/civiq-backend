@@ -1,7 +1,7 @@
 import { ApiError } from "../../utils/apiResponse.js";
 
 export const ALLOWED_CIVIQ_ROUTES = Object.freeze({
-  "/": { title: "CIVIQ Home", module: "general" },
+  "/": { title: "Perspective Prism Home", module: "general" },
   "/dashboard": { title: "India Dashboard", module: "dashboard" },
   "/constitution": { title: "Constitution & Rights", module: "constitution" },
   "/constitution-book": { title: "Interactive Constitution Book", module: "constitution" },
@@ -21,7 +21,7 @@ export const ALLOWED_CIVIQ_ROUTES = Object.freeze({
   "/knowledge": { title: "Knowledge Hub", module: "knowledge" },
   "/sources": { title: "Verified Data Sources", module: "general" },
   "/faq": { title: "Frequently Asked Questions", module: "faq" },
-  "/about": { title: "About CIVIQ", module: "general" },
+  "/about": { title: "About Perspective Prism", module: "general" },
   "/investigations": { title: "Civic Investigations", module: "fact-check" },
   "/scanner": { title: "Civic Scanner", module: "fact-check" },
   "/assistant": { title: "Civic Sense Assistant", module: "general" },
@@ -180,7 +180,7 @@ export function validateChatPayload(body = {}, headers = {}) {
     sessionId,
     context: {
       currentPage,
-      currentPageTitle: routeMeta?.title || "CIVIQ",
+      currentPageTitle: routeMeta?.title || "Perspective Prism",
       selectedModule,
       entityId,
       responseDepth,

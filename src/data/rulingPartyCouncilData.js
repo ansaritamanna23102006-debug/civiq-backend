@@ -11,7 +11,7 @@ export const RULING_PARTY_SOURCE_DOC = Object.freeze({
   scopeLimitations: [
     "CRP.pdf is an official portfolio roster listing the Prime Minister, 29 Cabinet Ministers, 5 Ministers of State (Independent Charge), and 32 Ministers of State as on 30.11.2026.",
     "CRP.pdf does not list individual ministers' party tags inside its tables, party ideology, manifesto pledges, organizational office-bearers, electoral seat totals, or external URLs.",
-    "Party identification (Bharatiya Janata Party) and coalition context (NDA) come from verified existing CIVIQ political records linked alongside the 30.11.2026 document.",
+    "Party identification (Bharatiya Janata Party) and coalition context (NDA) come from verified existing Perspective Prism political records linked alongside the 30.11.2026 document.",
   ],
 });
 

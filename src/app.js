@@ -142,7 +142,7 @@ app.get("/", (_req, res) =>
       apiPrefix: env.apiPrefix,
       health: `${env.apiPrefix}/health/ready`,
     },
-    "CIVIQ Backend API is running"
+    "Perspective Prism Backend API is running"
   )
 );
 app.use(`${env.apiPrefix}/health`, healthRoutes);

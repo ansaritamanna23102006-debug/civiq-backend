@@ -69,7 +69,7 @@ async function startServer() {
   const validatedEnv = validateEnv(process.env);
 
   server = app.listen(validatedEnv.port, "0.0.0.0", () => {
-    logger.info("CIVIQ backend server started", {
+    logger.info("Perspective Prism backend server started", {
       port: validatedEnv.port,
       environment: validatedEnv.nodeEnv,
       apiPrefix: validatedEnv.apiPrefix,

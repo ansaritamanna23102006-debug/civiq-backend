@@ -651,7 +651,7 @@ export async function getCityAirQuality(
         }
         throw new ApiError(
           404,
-          `City '${city}' was not found in the CIVIQ India location catalogue or connected AQI provider.`,
+          `City '${city}' was not found in the Perspective Prism India location catalogue or connected AQI provider.`,
           { details: { locationStatus: "NOT_SUPPORTED" } }
         );
       }
