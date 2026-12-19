@@ -30,11 +30,11 @@ export const listManifestos = wrap(async (req, res) =>
 );
 
 export const listManifestoLibraryCtrl = wrap(async (req, res) =>
-  sendSuccess(res, await listManifestoLibrary(req.query), "Manifesto PDF library fetched from MongoDB", 200)
+  sendSuccess(res, await listManifestoLibrary(req.query), "Manifesto PDF library fetched", 200)
 );
 
 export const getManifestoLibraryDetailCtrl = wrap(async (req, res) =>
-  sendSuccess(res, await getManifestoLibraryBySlug(req.params.slug), "Manifesto PDF document fetched from MongoDB", 200)
+  sendSuccess(res, await getManifestoLibraryBySlug(req.params.slug), "Manifesto PDF document fetched", 200)
 );
 
 export const compareManifestosCtrl = wrap(async (req, res) =>
