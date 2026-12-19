@@ -50,7 +50,6 @@ import {
 import mapRoutes from "./routes/mapRoutes.js";
 import civicSenseRoutes from "./modules/civicSense/civicSense.routes.js";
 import aqiRoutes from "./modules/aqi/aqi.routes.js";
-import i18nRoutes from "./routes/i18nRoutes.js";
 import {
   constitutionAdminRouter,
   historyAdminRouter,
@@ -189,7 +188,6 @@ app.use(`${env.apiPrefix}/institutions`, institutionRouter);
 app.use(`${env.apiPrefix}/map`, mapRoutes);
 app.use(`${env.apiPrefix}/ai/civic-sense`, civicSenseRoutes);
 app.use(`${env.apiPrefix}/aqi`, aqiRoutes);
-app.use(`${env.apiPrefix}/i18n`, i18nRoutes);
 
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);

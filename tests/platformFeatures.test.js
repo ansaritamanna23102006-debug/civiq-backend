@@ -9,7 +9,7 @@ import { signAccessToken } from "../src/utils/tokenUtils.js";
 
 const TEST_DB_URI = process.env.MONGODB_TEST_URI || "mongodb://127.0.0.1:27017/civiq_test_platform_features";
 
-describe("CIVIQ Platform Upgrades — Manifesto Library, Bookmarks, Live Macro & i18n", () => {
+describe("CIVIQ Platform Upgrades — Manifesto Library, Bookmarks, Live Macro", () => {
   let userToken = "";
 
   before(async () => {
@@ -87,24 +87,6 @@ describe("CIVIQ Platform Upgrades — Manifesto Library, Bookmarks, Live Macro &
       .send({ entryId: "" });
     assert.equal(clearRes.status, 200);
     assert.equal(clearRes.body.data.user.constitutionBookmark, null);
-  });
-
-  it("serves supported website languages and validates translation requests", async () => {
-    const langsRes = await request(app).get("/api/v1/i18n/languages");
-    assert.equal(langsRes.status, 200);
-    assert.ok(langsRes.body.data.languages.some((l) => l.code === "hi"));
-    assert.ok(langsRes.body.data.languages.some((l) => l.code === "ta"));
-
-    const invalidLang = await request(app)
-      .post("/api/v1/i18n/translate")
-      .send({ text: "Hello India", targetLang: "xx" });
-    assert.equal(invalidLang.status, 400);
-
-    const enPass = await request(app)
-      .post("/api/v1/i18n/translate")
-      .send({ text: "Right to Equality", targetLang: "en" });
-    assert.equal(enPass.status, 200);
-    assert.equal(enPass.body.data.translatedText, "Right to Equality");
   });
 
   it("exposes GET /api/v1/dashboard/live-macro with structured response", async () => {
